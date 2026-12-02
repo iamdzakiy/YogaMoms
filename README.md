@@ -1,209 +1,227 @@
-# Panduan step-by-step: Gen resistensi antibiotik Klebsiella pneumoniae (SQL + CLI + R + machine learning)
+# Gen resistensi antibiotik *Klebsiella pneumoniae*: Asia Tenggara vs dunia dan antar-tahun
 
-> **Hasil nyata dan cara mereproduksi:** lihat bagian [Rumus, sintaks, keluaran, dan cara mereproduksi](#rumus-sintaks-keluaran-dan-cara-mereproduksi) di bagian bawah. Basis data asli ada di `db/amr_kp.sqlite.gz`, output di `output/`, gambar laporan di `figures/laporan/`.
+Proyek analisis big data untuk mata kuliah BI4118 Pengantar Analisis Big Data (Sarjana Mikrobiologi, SITH ITB). Pertanyaannya: gen resistensi apa yang paling sering ditemukan pada *K. pneumoniae*, apakah polanya berbeda antara Asia Tenggara dan dunia, bagaimana perubahannya antar-tahun, dan seberapa kuat jawaban itu bila diuji terhadap bias data.
 
-**Pertanyaan riset (umum, semua kelas antibiotik):** gen resistensi apa yang paling sering muncul pada isolat *K. pneumoniae*, dan apakah polanya berbeda antara Asia Tenggara dan dunia serta antar-tahun?
+Alurnya: R mengambil data dari API publik BV-BRC dan NCBI BioSample, mengarsipkannya sebagai NDJSON, membersihkannya, dan memuatnya ke SQLite (kunci utama dan kunci asing). Ringkasan dan kontrol kualitas dikerjakan dengan SQL, statistik dengan Python dan R, dan satu model pembelajaran mesin (random forest) dipakai untuk menafsirkan gen penentu fenotipe. Hasilnya tersaji sebagai laporan, dashboard Shiny, dan gambar di `figures/laporan/`.
 
-Resistensi karbapenem, sefalosporin (ESBL), fluorokuinolon, aminoglikosida, dan seterusnya semuanya ikut dianalisis. Karbapenem tinggal satu kelas obat di antara kelas lain, dan tersedia sebagai subanalisis (view `v_carbapenem_status`).
+Penulis: Dzakiy Muhammad Urwah, Cantika Damayanti Putri, Ida Ayu Purnabawati. Korespondensi: 10423020@mahasiswa.itb.ac.id.
 
-## Gambaran alur
+## Temuan utama
 
-```
-curl + jq (CLI)  ->  R (httr + jsonlite): paginasi, retry, throttle
-        |                      |
-        |                      +--> arsip mentah NDJSON (data/raw/, 1 dokumen per baris)
-        v                      v
-   uji endpoint        R: bersihkan + gabung  ->  SQLite (PK/FK, view)
-                                                     |
-                      DB Browser for SQLite  <-------+--> sqlite3 CLI
-                                                     v
-                      tabel rangkuman CSV  ->  R: Fisher, regresi, klaster, random forest  ->  Shiny, laporan
-```
+Data diambil 1 Desember 2026: 5.643 genom (2010–2025; 51 negara), 340.971 baris fenotipe (80.074 laboratorium, 260.897 komputasi), dan 205.894 baris gen resistensi. Genom Asia Tenggara berjumlah 909 (892 beranotasi gen) dan genom dunia 4.734 (1.780 beranotasi).
 
-Tiga database publik lewat REST API: **BV-BRC** (genome, uji resistensi, gen AMR), **NCBI BioSample** (metadata sampel) dan **UniProt** (protein). PubMed bersifat opsional (tren publikasi).
+| Pertanyaan | Hasil |
+|---|---|
+| Gen tersering | Gen bawaan kromosom (UHPT, PARC, EMRB, GYRB, FOSA; 94–96%) dan efluks/porin (OQXA, OQXB, SHV, OMPK35; 84–86%). Gen perolehan terbanyak: SUL 61,7%, AAC 60,1%, CTX-M 45,1%. Karbapenemase: OXA-48-like 18,6%, KPC 15,9%, NDM 11,9% |
+| Asia Tenggara vs dunia | NDM 26,7% vs 4,4% (OR 7,8), OXA-48-like 33,4% vs 11,2% (OR 4,0), TET 57,4% vs 29,6% (OR 3,2), mcr-1 4,6% vs 0%. Keempatnya bertahan pada lima analisis ketahanan |
+| Temuan yang rapuh | KPC tampak lebih jarang di Asia Tenggara (OR 0,28) tetapi berbalik arah setelah stratifikasi periode (OR Mantel–Haenszel 0,88). CTX-M hilang setelah deduplikasi klon |
+| Tren | NDM Asia Tenggara 9,0% (2010–14) → 29,5% (2015–19) → 24,2%; OR 1,15 per tahun tidak menggambarkan bentuk naik-turun itu. Tren dunia mencerminkan komposisi studi |
+| Gen vs fenotipe | Sensitivitas gen karbapenemase 55,5% secara keseluruhan, 60,2% di dunia, 21,7% di Asia Tenggara (10 dari 46 isolat resisten); spesifisitas 95,8% |
+| Random forest | AUC 0,91–0,98 (acak), 0,83–0,93 (temporal), tidak stabil (geografis). Kinerja bertahan tanpa gen sasaran, jadi model memakai gen pendamping |
+| Bias data | Hanya 37,6% genom dunia beranotasi (98,1% di Asia Tenggara). Prediksi komputasi BV-BRC cocok dengan laboratorium 86,3% di dunia tetapi 47,9% di Asia Tenggara |
 
-Koreksi dari ide awal: gen AMR per isolat diambil dari koleksi `sp_gene` BV-BRC (sumber CARD), bukan dari NCBI Pathogen Detection lewat E-utilities, karena E-utilities tidak menyediakan hasil AMRFinderPlus.
+Hasil bersifat deskriptif dan tidak menyatakan hubungan sebab-akibat. Tafsir lengkap tiap tabel dan rumus ada di bagian akhir README ini.
 
-## Isi folder dan cara membaca kodenya
-
-| Folder / file | Isinya | Maksudnya |
-|---|---|---|
-| `rmd/00_setup.Rmd` ... `07_machine_learning.Rmd` | **R Markdown per proses**: penjelasan singkat + kode + hasil | Sumber utama. Tiap bagian berjudul "Maksud: ..." menjelaskan apa yang dikerjakan kodenya. Knit ke HTML untuk bahan belajar/laporan |
-| `R/*.R` | skrip biasa gaya modul (`## 1.1 Judul ----`) | **Dihasilkan otomatis** dari `rmd/` (`python3 tools/purl.py` atau `source("tools/purl.R")`). Jangan diedit; edit `.Rmd` lalu buat ulang |
-| `ref/gene_family_ref.csv`, `ref/antibiotic_ref.csv` | pengetahuan domain: famili gen dan kelas obatnya + kueri UniProt; antibiotik dan kelas obatnya | Tambah baris di sini, tidak perlu mengubah kode |
-| `sql/01_schema` ... `06_analisis_lanjut` | skema, view, tabel rangkuman, kontrol kualitas (05), dan 41 query analisis (03 dan 06) | DB Browser for SQLite, `sqlite3`, atau `python3 tools/run_sql.py` |
-| `tools/export_train.py`, `tools/train_demo.py` | ekspor data latih/uji dan contoh melatih model | Lihat Langkah 10 |
-| `cli/explore_apis.sh`, `cli/run_pipeline.sh`, `Makefile` | uji API dengan curl + jq, dan jalankan pipeline dari terminal | Bagian CLI |
-| `shiny/app.R`, `report/AMR_Klebsiella_Project.Rmd` | dashboard dan kerangka laporan PDF | Bonus dan deliverable |
-| `tests/` | `mock_db.py` (data sintetis), `test_sql.py` | Uji kode tanpa API |
-
-Urutan Rmd: `00` setup dan fungsi pembantu, `01` BV-BRC, `02` BioSample, `03` UniProt + PubMed, `04` bersihkan dan muat SQLite, `05` data latih dan uji ML, `06` analisis, `07` machine learning.
-
-Konsep kode yang berulang (supaya mudah dibaca):
-- `api_get()` = `GET` dengan retry otomatis, jeda antar-request, dan catatan ke log. Dipakai semua sumber.
-- Loop `for` + `rbind` = mengambil data per halaman/batch lalu menumpuknya, seperti di modul praktikum.
-- `famili_gen()` = melipat nama alel (`KPC-2`, `blaCTX-M-15`) menjadi famili (`KPC`, `CTX-M`), kunci penghubung ke UniProt.
-- `simpan_mentah()` = menyimpan respons mentah ke arsip NDJSON (satu dokumen per baris) di `data/raw/`.
-- `params$unduh_ulang` = saat knit, `FALSE` berarti memakai CSV yang sudah ada (tidak memanggil API lagi).
-
-## Status pengujian (baca dulu)
-
-- **Sudah dijalankan:** semua `sql/*.sql` di SQLite 3.53 dengan data sintetis. 18 query berjalan tanpa error, 0 masalah integritas. Aturan pemetaan gen ke famili diuji dengan padanan Python. Sintaks `.sh` dan `.js` lolos pemeriksaan, dan tanda kurung semua skrip R seimbang.
-- **Sudah dijalankan pada data nyata (1 Des 2026):** akuisisi R (`R/01`, `R/02`) menghasilkan 361 permintaan HTTP 200, basis data `db/amr_kp.sqlite.gz`, dan CSV di `output/` (`fisher_sea_vs_world.csv`, `tren_regresi_logistik.csv`, dan lainnya). Angka laporan dihitung ulang dengan Python di `tools/analisis_laporan/` (hasil di `output/laporan/`). **Belum dijalankan:** UniProt dan PubMed (`R/03`), sehingga tabel `uniprot_protein` dan `pubmed_trend` kosong. Skrip `R/07_machine_learning.R` belum diverifikasi pada data nyata; model laporan memakai implementasi Python.
-- **Asumsi yang harus diuji dengan curl dulu:** nama field dan sintaks BV-BRC (`antimicrobial_resistance_evidence`, `mlst`, nilai `evidence`, filter `sp_gene`), `sort(%2Bfield)`, dan semua kueri UniProt di `ref/gene_family_ref.csv` (yang untuk AAC, ANT, APH, RMT, QNR, SUL, DFR, TET, CAT paling tidak pasti). Pada percobaan awal, filter spesies BV-BRC pernah tidak terbaca dan mengembalikan seluruh tabel; kode sekarang berhenti sendiri bila itu terjadi.
-- Data demo (`tests/mock_db.py`) **sintetis**: hanya untuk menguji kode, jangan dipakai di laporan.
-
-## Langkah 0. Pasang perangkat
-
-1. R (4.1 atau lebih baru) dan RStudio Desktop.
-2. DB Browser for SQLite (sqlitebrowser.org), sebagai SQL editor grafis.
-3. `sqlite3` CLI, `curl`, `jq`, dan `python3` untuk terminal. Di Windows pakai WSL atau Git Bash.
-4. (Tidak perlu MongoDB: proyek ini hanya memakai SQLite.)
-5. Opsional: API key NCBI gratis (menu Settings akun NCBI). Simpan di `~/.Renviron` sebagai `NCBI_API_KEY=xxxx`, restart R.
-6. Isi email di `~/.Renviron` sebagai `PROJECT_CONTACT=emailkalian@students.itb.ac.id` (dipakai pada User-Agent supaya sopan terhadap server).
-
-## Langkah 1. Siapkan proyek
-
-1. Ekstrak folder, buka `amr_klebsiella.Rproj` di RStudio.
-2. `source("R/00_install.R")` satu kali.
-3. Semua skrip dijalankan dari folder root, bukan dari dalam `R/` atau `rmd/`.
-
-## Langkah 2. Coba dulu tanpa API (mode demo)
-
-1. Terminal: `python3 tests/mock_db.py` (membuat `db/amr_kp_mock.sqlite`, 3000 isolat sintetis).
-2. Buka file itu di DB Browser for SQLite dan jalankan query `sql/03_queries_db4s.sql` satu per satu.
-3. Analisis pada data demo: `Sys.setenv(AMR_DB = "db/amr_kp_mock.sqlite")`, lalu knit/jalankan `rmd/06_analisis.Rmd`, `rmd/07_machine_learning.Rmd`, atau `shiny::runApp("shiny")`.
-
-## Langkah 3. Cek sintaks R
-
-Buat skrip dari Rmd (`python3 tools/purl.py`), lalu di R console dari folder root:
+## Isi repositori
 
 ```
-for (f in list.files("R", pattern = "[.]R$", full.names = TRUE)) invisible(parse(f))
+R/                 skrip R per tahap (dihasilkan dari rmd/ oleh tools/purl.py; jangan diedit langsung)
+rmd/               sumber utama: R Markdown per tahap, berisi penjelasan "Maksud: ..." dan kode
+sql/               01 skema, 02 view, 03 dan 06 query analisis (41 query), 04 tabel ringkasan, 05 QC dan sensitivitas
+ref/               pengetahuan domain: 27 famili gen terkurasi dan 45 antibiotik beserta kelas obatnya
+cli/               explore_apis.sh (uji endpoint dengan curl + jq), run_pipeline.sh
+tools/             purl, run_sql, run_queries, export_full, export_train, train_demo, train_all (Python)
+tools/analisis_laporan/   analisis yang menghasilkan angka laporan: analysis.py, analysis2.py, analysis3.py, mk_gambar.py
+tools/klaster_pcoa/       PCoA dan klaster Ward (run.py, fig.py) beserta hasilnya
+shiny/app.R        dashboard Shiny
+report/            kerangka laporan R Markdown (PDF atau HTML)
+tests/             mock_db.py (data sintetis untuk menguji kode) dan test_sql.py
+db/                amr_kp.sqlite.gz: basis data asli, 94 MB setelah dibuka
+data/csv/          hasil pembersihan (clean_*.csv) dan jejak akses API (clean_etl_log.csv)
+output/            CSV hasil R (fisher_sea_vs_world, tren_regresi_logistik, veracity_lab_vs_komputasi, volume_profile, summary_*)
+output/laporan/    CSV dan res.json hasil analisis Python (t_*.csv) yang dipakai untuk tabel dan gambar laporan
+figures/laporan/   15 gambar laporan (F1–F13, M1, M2)
+Makefile           perintah singkat untuk semua tahap
 ```
 
-Perbaiki galat yang muncul, lalu jalankan Rmd satu per satu (jangan langsung `run_all`).
+Arsip mentah NDJSON (`data/raw/`) tidak disertakan karena ukurannya besar dan diabaikan oleh `.gitignore`; berkas itu dibuat ulang oleh `R/01_bvbrc.R` dan `R/02_biosample.R`.
 
-## Langkah 4. Uji API dengan CLI dan catat angka populasi
+## Prasyarat
 
-1. `bash cli/explore_apis.sh`.
-2. Bagian 1a: semua contoh `genome_name` harus *Klebsiella pneumoniae*. Kalau bukan, perbaiki `rql_semua` di `rmd/01_bvbrc.Rmd`.
-3. Bagian 1b bernilai 0: filter `antimicrobial_resistance_evidence` tidak cocok. Lihat daftar field di bagian 1c, sesuaikan, atau set `only_lab_phenotype = FALSE` di `CFG`.
-4. Bagian 3a: jumlah entri UniProt per famili. Famili hasil 0 perlu kueri yang diperbaiki di `ref/gene_family_ref.csv`.
-5. Catat `numFound`, jumlah BioSample dan total UniProt untuk slide Volume.
+| Kebutuhan | Dipakai untuk |
+|---|---|
+| R 4.1 atau lebih baru | akuisisi API, pembersihan, analisis R, Shiny. Paket: httr, jsonlite, xml2, DBI, RSQLite, ggplot2, randomForest, pROC, shiny, bslib, DT, dplyr, rmarkdown, knitr (`Rscript R/00_install.R`) |
+| Python 3.9 atau lebih baru | analisis laporan, klaster, ekspor data latih. Paket: pandas, numpy, scipy, scikit-learn, matplotlib |
+| `sqlite3` dan DB Browser for SQLite | menjalankan SQL secara interaktif (opsional; `tools/run_sql.py` cukup untuk terminal) |
+| `curl` dan `jq` | `cli/explore_apis.sh` |
 
-## Langkah 5. Unduh tiga sumber (Rmd `01` sampai `03`)
+Dua variabel lingkungan opsional di `~/.Renviron`: `NCBI_API_KEY` (menaikkan batas NCBI dari 3 ke 10 permintaan per detik) dan `PROJECT_CONTACT` (email yang dikirim pada User-Agent; bawaannya 10423020@mahasiswa.itb.ac.id). Semua skrip dijalankan dari folder akar repositori.
 
-Knit atau jalankan berurutan: `01_bvbrc` (genome + uji resistensi + gen), `02_biosample`, `03_uniprot_pubmed`. Subset diatur lewat `max_genomes` di `CFG` (awal 4000; turunkan ke 500 untuk uji cepat). Semua isolat Asia Tenggara selalu diambil, sisanya sampel acak.
+## Mereproduksi hasil
 
-Hasil: `data/csv/raw_*.csv`, `data/csv/etl_log.csv` (jejak setiap request, bukti error handling), `output/volume_profile.csv` (populasi vs diunduh). Respons mentah diarsipkan di `data/raw/*.ndjson`. Elemen REST API tiap sumber (base URL, endpoint, parameter, metode, key, format, paginasi, rate limit) ada di tabel pada awal tiap Rmd.
+### Jalur A: dari basis data yang sudah ada (tanpa API)
 
-## Langkah 6. Bersihkan dan muat ke SQLite (Rmd `04`)
-
-Menyeragamkan nama negara, melengkapi negara/tahun dari BioSample bila BV-BRC kosong (asal nilai dicatat), mengubah alel menjadi famili gen, membersihkan massa UniProt, lalu membuat `db/amr_kp.sqlite` dari `sql/01_schema.sql`, view, dan tabel rangkuman. Output: `data/csv/clean_*.csv` dan tiga tabel rangkuman di `output/` (`summary_gene_overall`, `summary_gene_area_period`, `summary_class_area_period`).
-
-## Langkah 7. Olah di SQL editor (DB Browser for SQLite)
-
-1. Open Database, pilih `db/amr_kp.sqlite`. Tab Database Structure: lihat tabel, view, indeks, lalu gambar diagram PK/FK untuk laporan.
-2. Tab Execute SQL: buka `sql/03_queries_db4s.sql`, blok satu query, Ctrl+Enter.
-3. Urutan: Q1-Q4 memeriksa data; Q5-Q10 jawaban inti (gen tersering, Asia Tenggara vs dunia, tren, fenotipe); Q11-Q13 genotipe vs fenotipe, ko-okurens, heatmap; Q14-Q16 veracity, klon, integrasi 3 sumber; Q17-Q18 integritas dan performa.
-4. Simpan hasil: Save the results view, Export to CSV. Ambil tangkapan layar untuk slide.
-5. Terminal: `bash cli/run_pipeline.sh sql` (atau `python3 tools/run_sql.py`) menjalankan 02, 04, 05 berurutan, mengekspor CSV, dan mencetak hasil QC. Query lanjutan (window function, CTE rekursif, sensitivitas/spesifisitas) ada di `sql/06_analisis_lanjut.sql`.
-6. **Urutan wajib bila terjadi error `no such table`/`no such view`:** 01 -> isi data (R/04) -> 02 -> 04 -> 05 -> baru 03 dan 06. Jalankan satu blok per kali dan perhatikan pesan error: nama tabel yang hilang menunjukkan file mana yang belum dijalankan.
-
-## Langkah 8. Mengapa tidak memakai NoSQL, dan kapan sebaiknya memakainya
-
-Proyek ini sengaja hanya memakai SQLite. Alasannya: (1) data hasil akhir berbentuk tabel dan saling berelasi (isolat, fenotipe, gen, protein), (2) pertanyaan inti memerlukan JOIN dan agregasi lintas tabel yang paling ringkas di SQL, (3) 4.000 genom dan sekitar 640 ribu baris muat dengan nyaman di satu berkas SQLite, dan (4) PK/FK menjaga integritas.
-
-NoSQL (misalnya MongoDB) berguna bila: data semi-terstruktur dengan bentuk berbeda-beda per dokumen (JSON bersarang dari banyak API), skema sering berubah, volume tulis sangat besar dan perlu diskalakan ke banyak mesin, atau yang dicari adalah satu dokumen utuh per entitas. Contoh di proyek ini yang cocok untuk NoSQL bila diperluas: menyimpan respons mentah semua API apa adanya, menyimpan ribuan fitur genom per isolat yang berbeda-beda, atau melayani pencarian teks pada anotasi. Arsip NDJSON di `data/raw/` sudah berperan sebagai langkah pertama menuju itu, dan dapat diimpor ke MongoDB dengan `mongoimport` bila suatu saat dibutuhkan.
-
-## Langkah 9a. Data latih dan data uji untuk machine learning (Rmd `05`)
-
-1. `python3 tools/export_train.py db/amr_kp.sqlite output/ml` (atau knit `05_data_latih`) menulis `output/ml/data_latih_master.csv` dan pasangan `latih_*.csv`/`uji_*.csv`.
-2. Satu baris = satu isolat. Fitur = kolom `g_<famili>` (0/1). Label = kolom `y` (1 resisten, 0 sensitif; isolat intermediate atau tidak diuji dibuang).
-3. Pembagian: **acak** 70/30 dengan benih 42, **temporal** (latih tahun <= 2014, uji tahun >= 2015), dan **geografis** (latih dunia, uji Asia Tenggara). Skenario A memakai semua gen, skenario B membuang gen dari kelas obat yang diprediksi.
-4. Latih: `python3 tools/train_demo.py output/ml cephalosporin A acak` (random forest). Ambang keputusan dipilih hanya dari data latih (OOB), data uji disentuh sekali untuk menghitung AUC, sensitivitas, dan spesifisitas.
-5. Di R: `R/07_machine_learning.R` melakukan hal yang sama dengan `randomForest` dan `pROC`.
-
-## Langkah 9. Analisis (Rmd `06`)
-
-Gen tersering, Asia Tenggara vs dunia (Fisher + koreksi BH), tren antar-tahun (regresi logistik + uji beda laju di Asia Tenggara), fenotipe per kelas obat, heatmap gen x antibiotik, klaster dan PCoA profil gen, uji kualitas lab vs komputasi. Di akhir ada kerangka interpretasi biologis untuk diisi. Hasil: `figures/fig1-fig6` dan tabel di `output/`.
-
-## Langkah 10. Machine learning (Rmd `07`)
-
-Random forest (satu-satunya model) memprediksi resisten vs susceptible per kelas obat (dan MDR) dari profil gen, lalu ditafsirkan lewat importansi permutasi. Skenario A semua gen, skenario B tanpa gen kelas target. Validasi acak 70/30, temporal (latih <= 2014, uji >= 2015), dan geografis (latih dunia, uji Asia Tenggara). Laporkan AUC, sensitivitas, spesifisitas dan gen terpenting; jelaskan bahwa skenario A hampir pasti tinggi karena gen memang penyebab resistensi.
-
-## Langkah 11. Dashboard Shiny (bonus)
-
-`shiny::runApp("shiny")`: filter tahun, wilayah dan MDR; prevalensi gen, tren, fenotipe per kelas obat, heatmap, tabel isolat, SQL editor langsung (hanya SELECT) dan jejak `etl_log`.
-
-## Langkah 12. Laporan PDF
-
-Buka `report/AMR_Klebsiella_Project.Rmd`, isi nama dan NIM, lengkapi interpretasi, kesimpulan dan kontribusi. Knit ke PDF (butuh LaTeX, mis. `tinytex::install_tinytex()`); kalau bermasalah, knit ke HTML lalu cetak ke PDF. `refresh_data: false` supaya knit tidak mengunduh ulang.
-
-## Langkah 13. Presentasi (sesuai rubrik)
-
-1. Topik, bidang kesehatan, omik genomik, pertanyaan riset, paper acuan.
-2. Karakteristik data (5V) dengan angka populasi dari `output/volume_profile.csv`.
-3. Profil tiga database: pemilik, isi, format, cara akses, lisensi.
-4. Arsitektur: skema tabel, kunci penghubung, elemen REST API.
-5. Hasil: tabel rangkuman, 1-3 visualisasi, interpretasi.
-6. Keterbatasan dan pengembangan.
-7. Bonus: demo curl, SQL editor, Compass, Shiny.
-
-## Pembagian kerja empat orang
-
-- Anggota 1: `01_bvbrc` dan sampling, uji endpoint dengan CLI.
-- Anggota 2: `02_biosample`, `03_uniprot_pubmed`, harmonisasi metadata (`04`).
-- Anggota 3: skema SQL, semua query (`sql/03`, `sql/06`), kontrol kualitas (`sql/05`).
-- Anggota 4: analisis (`06`), data latih (`05`), ML (`07`), laporan, Shiny, slide.
-- Semua anggota harus bisa menjelaskan seluruh alur karena tanya jawab dinilai per individu.
-
-## Jadwal sampai 3 Desember 2026
-
-- 21-23 Nov: langkah 0-4, putuskan subset dan filter yang benar.
-- 24-26 Nov: langkah 5-8, data dan database selesai.
-- 27-30 Nov: langkah 9-10, grafik dan interpretasi.
-- 1-2 Des: langkah 11-13, laporan, slide, latihan tanya jawab.
-- 3 Des: kumpulkan laporan PDF, file `.Rmd`, file `.sql`, CSV rangkuman, dan presentasi.
-
-## Masalah yang sering muncul
-
-- Genome terunduh bukan Klebsiella: filter RQL salah; skrip berhenti sendiri dengan pesan jelas. Perbaiki `rql_semua`.
-- HTTP 429 atau 5xx: sudah ada retry bertingkat. Turunkan `req_per_detik` di `CFG`.
-- Kolom `evidence` kosong, semua fenotipe jadi Unknown: cek nama field di bagian 1d `explore_apis.sh`. Resistensi hanya memakai bukti Laboratory.
-- Isolat Asia Tenggara terlalu sedikit: naikkan `max_genomes` atau set `only_lab_phenotype = FALSE`, tulis keterbatasannya.
-- Antibiotik tanpa kelas obat (Q17 di SQL / pesan di Rmd 04): tambahkan ke `ref/antibiotic_ref.csv`, lalu ulangi `04`.
-- Famili gen baru tanpa kelas obat: tambahkan baris di `ref/gene_family_ref.csv` dan pola di `ATURAN_FAMILI` (`rmd/00_setup.Rmd`), lalu `python3 tools/purl.py`.
-- Error foreign key saat memuat database: lihat `data/csv/clean_*.csv` untuk nilai yang tidak punya induk.
-
----
-
-# Rumus, sintaks, keluaran, dan cara mereproduksi
-
-Bagian ini menjelaskan tiap rumus di laporan: **apa rumusnya, sintaks yang menghitungnya (SQL, R, atau Python), keluaran yang muncul, dan bagian mana yang diubah** bila ingin mengulang atau memvariasikan analisis. Semua angka contoh diambil dari data nyata di repo ini (5.643 genom K. pneumoniae; 892 isolat Asia Tenggara dan 1.780 isolat dunia beranotasi gen).
-
-## A. Mereproduksi dari nol
+Ini jalur yang menghasilkan ulang angka laporan. Data tertanggal 1 Desember 2026 sudah ada di `db/`.
 
 ```bash
 git clone https://github.com/iamdzakiy/YogaMoms.git && cd YogaMoms
-gunzip -k db/amr_kp.sqlite.gz                      # menghasilkan db/amr_kp.sqlite (basis data asli, 94 MB)
+gunzip -k db/amr_kp.sqlite.gz                          # menghasilkan db/amr_kp.sqlite
 pip install pandas numpy scipy scikit-learn matplotlib
-mkdir -p output/laporan figures/laporan && echo '{}' > output/laporan/res.json
-python3 tools/analisis_laporan/analysis.py         # Fisher, OR, Mantel-Haenszel, tren, sens/spes
-python3 tools/analisis_laporan/analysis2.py        # bias anotasi, kedalaman anotasi, random forest (66 model, beberapa menit)
-python3 tools/analisis_laporan/analysis3.py        # prevalensi per periode dan tahun
-python3 tools/analisis_laporan/mk_gambar.py        # 15 gambar ke figures/laporan/
-AMR_DB=db/amr_kp.sqlite python3 tools/klaster_pcoa/run.py   # PCoA + klaster Ward (opsional)
+python3 tools/run_sql.py db/amr_kp.sqlite              # view, tabel ringkasan, QC; ekspor CSV ke output/
+mkdir -p output/laporan figures/laporan
+python3 tools/analisis_laporan/analysis.py            # Fisher, OR, Mantel-Haenszel, tren, sens/spes
+python3 tools/analisis_laporan/analysis2.py            # bias anotasi, random forest (66 model, beberapa menit)
+python3 tools/analisis_laporan/analysis3.py            # prevalensi per periode dan tahun
+python3 tools/analisis_laporan/mk_gambar.py            # 15 gambar ke figures/laporan/
+(cd tools/klaster_pcoa && AMR_DB=../../db/amr_kp.sqlite python3 run.py)   # PCoA dan klaster Ward (opsional)
+Rscript R/06_analisis.R                                # versi R: Fisher, tren, fenotipe -> output/*.csv
 ```
 
-Alur R (akuisisi dari API sampai analisis di R): `Rscript R/run_all.R` atau knit `rmd/00` sampai `rmd/07`. Akuisisi API **tidak bisa diulang persis** karena BV-BRC dan NCBI terus berubah; data tertanggal 1 Des 2026 sudah tersimpan di `db/amr_kp.sqlite.gz` dan `data/csv/`. Untuk mengulang analisis tanpa API, mulai dari basis data itu.
+Urutan penting: `analysis.py` menulis `output/laporan/res.json`, yang dibaca dan diperluas oleh `analysis2.py`, dan keduanya (bersama `analysis3.py`) harus selesai sebelum `mk_gambar.py`. Skrip klaster ditulis untuk dijalankan dari foldernya sendiri karena menulis `clusters.csv` dan `stats.json` di folder kerja.
 
-**Dua implementasi, angka sedikit berbeda.** Angka di laporan dihitung dengan Python (`tools/analisis_laporan/`). Skrip R (`R/06_analisis.R`, `R/07_machine_learning.R`) memakai fungsi bawaan R dan mengeluarkan CSV di `output/`. Perbedaannya wajar dan dijelaskan di tiap rumus di bawah (misalnya OR NDM: 7,80 di laporan vs 7,83 dari `fisher.test` R).
+### Jalur B: dari API (data baru)
 
-**Yang menentukan hasil sama persis:** benih acak 42 (`random_state=42`, `set.seed(42)`), versi paket (`scikit-learn`, `randomForest`), file basis data yang sama, dan parameter berikut (semua ada di kode, bukan tersembunyi): ambang prevalensi minimum (`k_all >= 20` di R, `>= 10` isolat untuk fitur RF), batas tahun (`collection_year <= 2014` untuk temporal), ambang kedalaman anotasi (40 dan 60 famili), dan jumlah pohon (500).
+```bash
+bash cli/explore_apis.sh        # uji endpoint dan catat numFound
+Rscript R/run_all.R             # 01 BV-BRC, 02 BioSample, 03 UniProt+PubMed, 04 bersihkan+SQLite, 05 data latih, 06 analisis, 07 random forest
+bash cli/run_pipeline.sh sql    # jalankan ulang lapisan SQL
+```
 
-## B. Prevalensi
+`Rscript R/run_all.R --skip-fetch` memakai `data/csv/raw_*.csv` yang sudah ada. Hasil jalur B tidak akan identik dengan laporan karena BV-BRC dan NCBI terus diperbarui; itulah sebabnya tiap permintaan dicatat (tanggal, jam, kode HTTP, jumlah baris) di tabel `etl_log`. `make help` menampilkan semua target Makefile.
+
+## Konfigurasi akuisisi (`CFG` di `R/00_setup.R`)
+
+Semua parameter akuisisi ada di satu daftar supaya ukuran sampel dan sumber anotasi bisa diubah tanpa menyentuh kode analisis.
+
+| Parameter | Nilai | Arti |
+|---|---|---|
+| `seed` | 42 | benih acak |
+| `taxon_id` | 573 | ID takson NCBI *K. pneumoniae*; filter spesies BV-BRC |
+| `max_genomes` | 8000 | batas subset; tidak tercapai (5.643 genom memenuhi syarat), jadi tidak ada pengambilan sampel acak |
+| `year_min`, `year_max` | 2010, tahun berjalan | isolat di luar rentang dibuang; data terbaru bertahun 2025 |
+| `sea_semua_fenotipe` | TRUE | isolat Asia Tenggara ikut walau tanpa panel laboratorium |
+| `only_lab_phenotype` | TRUE | genom dunia hanya yang berpanel resistensi laboratorium |
+| `halaman`, `batch_size` | 5000, 150 | baris per permintaan, jumlah `genome_id` per kueri |
+| `amr_source` | "CARD" | sumber anotasi gen di BV-BRC |
+| `req_per_detik` | 3 | batas laju; gagal diulang sampai 5 kali (jeda awal 2 detik, maksimum 60 detik), kecuali HTTP 400, 401, 403, 404 |
+
+Hasil akuisisi pada 1 Desember 2026 (20.14–20.34 WIB): 361 permintaan, seluruhnya HTTP 200 (BV-BRC 222, NCBI 139), 915.668 baris mentah dari BV-BRC dan 5.597 catatan BioSample. UniProt dan PubMed disiapkan (`R/03`) tetapi tidak dijalankan, sehingga tabel `uniprot_protein` dan `pubmed_trend` kosong.
+
+## Tahap dan berkas
+
+| Tahap | Berkas | Keluaran |
+|---|---|---|
+| 0. Setup | `rmd/00_setup.Rmd` → `R/00_setup.R` | `CFG`, `api_get()` (retry, jeda, log), `famili_gen()` (alel → famili), `simpan_mentah()` |
+| 1. BV-BRC | `01_bvbrc` | `raw_genome`, `raw_genome_amr`, `raw_sp_gene`; NDJSON di `data/raw/` |
+| 2. BioSample | `02_biosample` | `raw_biosample` (XML → tabel) |
+| 3. UniProt, PubMed | `03_uniprot_pubmed` | tidak dijalankan pada tarikan ini |
+| 4. Bersihkan dan muat | `04_bersihkan_sqlite` | `data/csv/clean_*.csv` dan `db/amr_kp.sqlite` |
+| 5. Data latih | `05_data_latih` | `output/ml/` (lihat tahap ML di bawah) |
+| 6. Analisis | `06_analisis` | `output/fisher_sea_vs_world.csv`, `tren_regresi_logistik.csv`, `veracity_lab_vs_komputasi.csv`, grafik |
+| 7. Random forest | `07_machine_learning` | metrik dan importansi gen |
+
+Skrip `R/*.R` dibuat dari `rmd/*.Rmd` dengan `python3 tools/purl.py` (atau `source("tools/purl.R")`). Ubah `.Rmd`, lalu buat ulang skrip R; jangan sebaliknya.
+
+Pembersihan (tahap 4) menyeragamkan nama negara (misalnya Viet Nam menjadi Vietnam) dan memetakannya ke area lewat `region_map` (51 negara), mengambil tahun dari `collection_year`, menormalkan tipe MLST, mengkodekan fenotipe R/I/S, membuang baris tanpa `genome_id`, dan memetakan simbol gen CARD ke 583 famili. Bila negara atau tahun kosong di BV-BRC, nilai diisi dari BioSample dan asalnya dicatat di `meta_country_source`.
+
+## Basis data
+
+SQLite dengan `PRAGMA foreign_keys=ON`: 10 tabel dasar, 6 tabel ringkasan, dan 7 view.
+
+| Tabel | Kunci utama | Kunci asing | Baris |
+|---|---|---|---|
+| `region_map` | country | | 51 |
+| `antibiotic_ref` | antibiotic | | 45 |
+| `gene_family_ref` | gene_family | | 583 |
+| `biosample` | biosample_accession | | 5.597 |
+| `genome` | genome_id | country, biosample_accession | 5.643 |
+| `genome_amr` | amr_row_id | genome_id | 340.971 |
+| `amr_gene_hit` | hit_id | genome_id, gene_family | 205.894 |
+| `uniprot_protein` | uniprot_id | gene_family | 0 |
+| `pubmed_trend` | gene_family, year | gene_family | 0 |
+| `etl_log` | | | 361 |
+
+**View:** `v_isolate` (satu baris per isolat: area, periode, jumlah famili gen, status MDR), `v_gene_presence`, `v_class_status` (R/I/S per isolat dan kelas obat), `v_resistance_profile`, `v_carbapenem_status`, `v_annot_depth`, dan `qc_pemeriksaan`.
+
+**Tabel ringkasan** (dibuat `sql/04_summary_tables.sql`): `summary_gene_overall`, `summary_gene_overall_seragam`, `summary_gene_area_period`, `summary_class_area_period`, `summary_klon`, `summary_tahun`.
+
+**Kontrol kualitas** (`qc_pemeriksaan`, 11 pemeriksaan; nilai 0 berarti lolos): tidak ada hit gen atau fenotipe tanpa genom induk, tidak ada hit ganda, tidak ada tahun di luar 1950–2035, tidak ada identitas gen di luar 0–100, dan semua isolat punya negara dan tahun. Dua temuan perlu dicatat: 2.971 isolat tidak punya satu pun baris anotasi gen (hanya 37,6% genom dunia beranotasi), dan kedalaman anotasi berbeda antarisolat (median 79,5 famili di Asia Tenggara, 72 di dunia).
+
+**Query analisis** (`sql/03_queries_db4s.sql` dan `sql/06_analisis_lanjut.sql`, 41 query): pemeriksaan data, gen tersering, Asia Tenggara vs dunia, tren, fenotipe per kelas, ko-okurensi gen (self-join), sensitivitas dan spesifisitas, fungsi jendela (`RANK`, `LAG`, `FIRST_VALUE`), CTE rekursif, `EXCEPT`, tabel pivot, dan kamus data dari `PRAGMA`. Urutan menjalankan bila muncul `no such table` atau `no such view`: 01 → muat data (`R/04`) → 02 → 04 → 05 → baru 03 dan 06. Setiap berkas diawali `DROP ... IF EXISTS` sehingga aman diulang. `python3 tools/run_queries.py db/amr_kp.sqlite output/queries` menyimpan tiap query sebagai satu CSV.
+
+## Definisi operasional
+
+| Istilah | Definisi |
+|---|---|
+| Gen hadir | Sedikitnya satu baris anotasi CARD pada famili itu. Penyebut prevalensi = isolat beranotasi (punya sedikitnya satu baris gen) |
+| Famili terkurasi | 27 famili yang punya kelas obat; 6 di antaranya karbapenemase (KPC, NDM, VIM, IMP, OXA-48-like, GES). Famili lain hanya dihitung kehadirannya |
+| Resisten per kelas | Sedikitnya satu antibiotik di kelas itu berfenotipe R (bukti laboratorium); I tidak dihitung R |
+| MDR | Resisten pada sedikitnya 3 kelas, dari sedikitnya 3 kelas yang diuji |
+| Area | Asia Tenggara (9 negara) atau dunia (42 negara lain), dari `region_map` |
+| Periode | 2010–2014, 2015–2019, 2020–2025, dari `collection_year` |
+| Kedalaman anotasi | Jumlah famili gen per isolat; ambang 40 dan 60 famili |
+| Dedup. klon | Satu isolat per kombinasi ST, negara, dan tahun |
+| Bukti fenotipe | Analisis utama memakai uji laboratorium (80.074 baris); prediksi komputasi BV-BRC (260.897 baris) hanya pembanding |
+
+## Analisis statistik dan random forest
+
+Perbandingan Asia Tenggara dan dunia memakai tabel 2×2 per famili, uji Fisher dua sisi, rasio odds dengan selang Woolf, dan koreksi Benjamini–Hochberg (q < 0,05). Karena kedua wilayah berasal dari periode berbeda, OR dihitung juga terstrata dengan Mantel–Haenszel. Temuan diuji pada lima analisis: (a) semua isolat beranotasi, (b) Mantel–Haenszel per periode, (c) dunia dibatasi 2015–2019, (d) deduplikasi klon, (e) isolat beranotasi dalam (sedikitnya 60 famili).
+
+Random forest (500 pohon, daun minimal 2 isolat, bobot kelas seimbang) memakai 250 famili gen sebagai fitur (ada pada sedikitnya 10 isolat beranotasi) dan label R/S per kelas obat (sefalosporin, fluorokuinolon, aminoglikosida, karbapenem) atau MDR. Tiga pembagian: acak 70/30 (benih 42), temporal (latih ≤ 2014, uji ≥ 2015; batas 2014 dipilih karena hanya 129 genom dunia bertahun 2018 atau lebih), dan geografis (latih dunia, uji Asia Tenggara). Skenario A memakai semua famili; skenario B membuang famili terkurasi kelas sasaran. Ambang keputusan dipilih dari OOB data latih (Youden), selang AUC dari bootstrap 500 kali, dan gen penentu dari importansi permutasi (10 ulangan, AUC).
+
+Data latih dan uji untuk model di luar skrip laporan dibuat dengan `python3 tools/export_train.py db/amr_kp.sqlite output/ml`: satu baris per isolat, fitur `g_<famili>` (0/1), label `y`. Melatih sepasang berkas: `python3 tools/train_demo.py output/ml cephalosporin A acak`; semua pasangan sekaligus: `python3 tools/train_all.py output/ml`.
+
+## Dashboard Shiny
+
+`Rscript -e 'shiny::runApp("shiny")'` (atau `make app`). Tab: Ringkasan, Prevalensi gen, Tren, Fenotipe per kelas obat, Gen × antibiotik, Isolat, SQL editor (hanya `SELECT`), dan Sumber data (jejak `etl_log`). Filter: tahun, wilayah, dan MDR. Basis data dibaca dari `AMR_DB` (bawaan `db/amr_kp.sqlite`).
+
+## Laporan
+
+`report/AMR_Klebsiella_Project.Rmd` membaca basis data dan CSV di atas, lalu dapat di-knit ke HTML atau PDF (PDF memerlukan LaTeX, misalnya `tinytex::install_tinytex()`): `make report`. Dengan `refresh_data: false` knit tidak memanggil API.
+
+## Pengujian
+
+`python3 tests/mock_db.py` membuat `db/amr_kp_mock.sqlite` dari 3.000 isolat sintetis, dan `python3 tests/test_sql.py` menjalankan tiap query di `sql/03_queries_db4s.sql` terhadapnya (`make test`). Data sintetis hanya untuk menguji kode; semua angka di dalamnya rekaan dan tidak dipakai di laporan. Bila ingin menjalankan analisis R pada data sintetis: `AMR_DB=db/amr_kp_mock.sqlite`.
+
+Status verifikasi: seluruh `sql/*.sql` dijalankan pada basis data asli dan data sintetis; analisis Python di `tools/` menghasilkan semua angka laporan; skrip R akuisisi (`R/01`, `R/02`) dijalankan pada data nyata. `R/07_machine_learning.R` belum diverifikasi pada data nyata, dan `R/03` (UniProt, PubMed) belum dijalankan.
+
+## Keterbatasan
+
+1. Sampel tidak acak: sekitar 75% isolat Asia Tenggara berasal dari Thailand, hanya 15 genom dari Indonesia, dan 75,6% bertahun 2015–2019, sedangkan genom dunia didominasi Amerika Serikat dan 2010–2014. Genom publik cenderung berasal dari studi wabah, sehingga prevalensi karbapenemase kemungkinan lebih tinggi dari populasi klinis umum.
+2. Isolat tidak independen. Klon seperti ST16, ST147, ST11, dan ST258 membawa gen yang sama; hanya deduplikasi sederhana yang diterapkan dan tidak ada penyesuaian untuk studi atau negara, sehingga OR bersifat deskriptif.
+3. Anotasi gen tersedia untuk 47,4% genom dan kedalamannya berbeda antarisolat. Sensitivitas gen terhadap fenotipe karena itu diremehkan pada isolat beranotasi dangkal, dan 556 dari 583 famili tidak punya kelas obat sehingga tidak masuk analisis per kelas.
+4. Isolat Asia Tenggara berfenotipe laboratorium sedikit (48–120 per kelas); selang kepercayaannya lebar dan beberapa perbandingan (misalnya polimiksin, n = 11) tidak dapat ditafsirkan.
+5. Kehadiran gen tidak sama dengan ekspresi. Mutasi kromosom (gyrA, parC, mgrB) dan lokasi plasmid tidak tertangkap oleh hitungan famili.
+6. Random forest hanya memakai kehadiran gen, importansi permutasi tidak menunjukkan sebab-akibat, dan kinerja geografis tidak stabil.
+7. UniProt dan PubMed tidak dijalankan pada tarikan ini.
+
+## Masalah yang sering muncul
+
+| Gejala | Penyebab dan perbaikan |
+|---|---|
+| Genom terunduh bukan *Klebsiella* | Filter RQL salah; skrip berhenti sendiri dengan pesan jelas. Periksa `rql_semua` di `rmd/01_bvbrc.Rmd` |
+| HTTP 429 atau 5xx | Retry bertingkat sudah ada. Turunkan `req_per_detik` di `CFG` |
+| Semua fenotipe `Unknown` atau kolom `evidence` kosong | Nama field berubah di BV-BRC. Periksa bagian 1d `cli/explore_apis.sh`; resistensi hanya memakai bukti `Laboratory` |
+| Isolat Asia Tenggara terlalu sedikit | Naikkan `max_genomes` atau setel `only_lab_phenotype = FALSE`, lalu tulis keterbatasannya |
+| Antibiotik atau famili gen tanpa kelas obat | Tambahkan baris di `ref/antibiotic_ref.csv` atau `ref/gene_family_ref.csv` (dan pola di `ATURAN_FAMILI` pada `rmd/00_setup.Rmd`), lalu `python3 tools/purl.py` dan ulangi `R/04` |
+| Galat foreign key saat memuat database | Cari nilai tanpa induk di `data/csv/clean_*.csv` |
+| `no such table` atau `no such view` | Urutan SQL salah; lihat bagian Basis data |
+
+## Sumber data
+
+BV-BRC (genome, genome_amr, sp_gene; anotasi gen dari CARD) dan NCBI BioSample (metadata sampel) lewat REST API publik tanpa kunci wajib. Repositori ini belum memuat berkas lisensi kode; data mengikuti ketentuan penggunaan BV-BRC dan NCBI.
+
+---
+
+# Rumus, sintaks, dan keluaran
+
+Bagian ini menjelaskan tiap rumus yang dipakai di laporan: rumusnya, sintaks yang menghitungnya (SQL, R, atau Python), keluaran yang muncul, dan apa yang diubah bila analisis ingin diulang atau divariasikan. Semua angka contoh berasal dari data nyata di repositori ini (5.643 genom *K. pneumoniae*; 892 isolat Asia Tenggara dan 1.780 isolat dunia yang beranotasi gen).
+
+**Dua implementasi, angka sedikit berbeda.** Angka di laporan dihitung dengan Python (`tools/analisis_laporan/`). Skrip R (`R/06_analisis.R`, `R/07_machine_learning.R`) memakai fungsi bawaan R dan menulis CSV ke `output/`. Perbedaannya wajar dan dijelaskan di tiap rumus (misalnya OR NDM 7,80 di laporan vs 7,83 dari `fisher.test`).
+
+**Yang menentukan hasil sama persis:** berkas basis data yang sama, benih acak 42 (`random_state=42`, `set.seed(42)`), versi paket (`scikit-learn`, `randomForest`), dan parameter berikut yang semuanya tertulis di kode: ambang minimum isolat (`k_all >= 20` di R, `>= 10` isolat untuk fitur RF), batas tahun temporal (`collection_year <= 2014`), ambang kedalaman anotasi (40 dan 60 famili), dan jumlah pohon (500).
+
+### 1. Prevalensi
 
 **Rumus:** prevalensi = k / n × 100%. k = isolat beranotasi yang membawa famili gen, n = isolat beranotasi di kelompok itu.
 
@@ -236,7 +254,7 @@ SELECT gene_family, prev_sea_pct, prev_world_pct FROM summary_gene_overall WHERE
 
 **Pola `GROUP BY ... COUNT(*)`** (gen terbanyak): `SELECT gene_family, COUNT(*) AS n_isolat FROM v_gene_presence GROUP BY gene_family ORDER BY n_isolat DESC LIMIT 5;` memberi UHPT 2555, PARC 2553, EMRB 2543, CRP 2516, GYRB 2514. `GROUP BY` mengelompokkan baris bernilai `gene_family` sama; `COUNT(*)` menghitung baris tiap kelompok; `ORDER BY ... DESC LIMIT 5` mengambil lima teratas.
 
-## C. Selang Wilson
+### 2. Selang Wilson
 
 **Rumus:** (p̂ + z²/2n ± z·√(p̂(1−p̂)/n + z²/4n²)) / (1 + z²/n), z = 1,96.
 
@@ -244,7 +262,7 @@ SELECT gene_family, prev_sea_pct, prev_world_pct FROM summary_gene_overall WHERE
 
 **Keluaran:** `wilson(10, 46)` menghasilkan (12,3; 35,6), yaitu sensitivitas karbapenem Asia Tenggara 21,7% dengan IK 95% 12,3–35,6%. **Yang diubah:** `z=1.645` untuk IK 90%, `z=2.576` untuk 99%.
 
-## D. Rasio odds, selang Woolf, dan uji Fisher
+### 3. Rasio odds, selang Woolf, dan uji Fisher
 
 **Rumus:** OR = (a·d)/(b·c); SE(ln OR) = √(1/a+1/b+1/c+1/d); IK = exp(ln OR ± 1,96·SE). a,b = Asia Tenggara membawa/tidak; c,d = dunia membawa/tidak.
 
@@ -271,19 +289,19 @@ f$estimate; f$conf.int; f$p.value        # OR, IK 95%, nilai p
 
 Ketiganya sama kesimpulannya: gen NDM sekitar 7–8 kali lebih mungkin di Asia Tenggara, selang tidak memuat 1, p < 0,001. **Yang diubah:** mengganti `+0.5` dengan `0` (hasilnya tak terhingga bila ada sel nol, seperti mcr-1: Python memberi OR 173,6 dengan koreksi); mengganti `alternative="greater"` pada `fisher.test` bila hipotesisnya satu arah.
 
-## E. Koreksi Benjamini–Hochberg (BH)
+### 4. Koreksi Benjamini–Hochberg (BH)
 
 **Rumus:** q₍ᵢ₎ = min over j ≥ i dari (m/j)·p₍ⱼ₎, p diurutkan menaik, m = jumlah uji (219 famili).
 
 **R:** `p.adjust(p, "BH")`. **Python** (`analysis.py`, fungsi `bh`): mengurutkan p, mengalikan p dengan m/peringkat, lalu `np.minimum.accumulate` dari belakang agar q monoton. **Keluaran:** kolom `p_adj` di `output/fisher_sea_vs_world.csv` dan `q` di `output/laporan/t_screen.csv`; kolom `signifikan`/`sig` benar bila q < 0,05 (178 dari 219 famili). **Yang diubah:** ambang 0,05, `"bonferroni"` untuk koreksi yang lebih ketat, atau syarat `k_all >= 20` yang menentukan m.
 
-## F. Mantel–Haenszel (MH)
+### 5. Mantel–Haenszel (MH)
 
 **Rumus:** OR_MH = Σ(aᵢdᵢ/nᵢ) / Σ(bᵢcᵢ/nᵢ), sumasi per periode i (2010–14, 2015–19, 2020–25); varians ln OR_MH memakai Robins–Breslow–Greenland.
 
 **Python:** fungsi `mh(f, mask)` di `analysis.py` mengakumulasi `R_`, `S_`, `PR`, `PS_`, `QS` per periode lalu `o=R_/S_` dan `v=PR/(2*R_**2)+PS_/(2*R_*S_)+QS/(2*S_**2)`. **R:** `mantelhaen.test(array_2x2xperiode)` memberi OR dan IK Mantel–Haenszel (selang Sato/Robins; hampir sama). **Keluaran:** `output/laporan/t_sens.csv`, kolom `OR_MH`, `lo1`, `hi1` (KPC: OR utama 0,28 menjadi 0,88). **Yang diubah:** pemotong periode `pd.cut(ann.collection_year,[2009,2014,2019,2100])`; ganti ke strata lain (negara, ST) bila ingin mengendalikan perancu lain.
 
-## G. Regresi logistik tren
+### 6. Regresi logistik tren
 
 **Model:** logit P(gen ada) = β₀ + β₁·tahun; OR per tahun = exp(β₁). Diselesaikan dengan IRLS: ulangi β ← β + (XᵀWX)⁻¹Xᵀ(y−p), W = p(1−p).
 
@@ -295,7 +313,7 @@ exp(coef(m1)["tahun"])                                      # OR per tahun
 ```
 **Python:** `irls(x,y)` mengembalikan β₁ dan galat bakunya (`cov=np.linalg.inv(H)`). **Keluaran NDM:** Asia Tenggara OR 1,155 per tahun (IK 1,087–1,226; q < 0,001), dunia 0,914 (0,817–1,023; q = 0,159) di `output/laporan/t_trend.csv`; versi R di `output/tren_regresi_logistik.csv`. **Yang diubah:** `tahun <- collection_year - 2010` menentukan titik nol intersep (tidak mengubah OR); tambah `+ I(tahun^2)` untuk tren non-monoton (NDM naik lalu turun).
 
-## H. Sensitivitas, spesifisitas, dan kedalaman anotasi
+### 7. Sensitivitas, spesifisitas, dan kedalaman anotasi
 
 **Rumus:** sensitivitas = TP/(TP+FN); spesifisitas = TN/(TN+FP); PPV = TP/(TP+FP). Positif = gen kelas obat hadir; benar = resisten di laboratorium.
 
@@ -319,7 +337,7 @@ GROUP BY i.area;
 
 `MAX(gene_family IN (...))` per isolat bernilai 1 bila ada gen karbapenemase apa pun; `COALESCE(g.has,0)` memberi 0 untuk isolat tanpa gen itu. Kategori `I` (intermediate) dikeluarkan lewat `IN ('R','S')`. Versi Python dengan IK Wilson ada di `output/laporan/t_conc.csv`; menurut kedalaman anotasi di `t_class.csv`/`t_sens.csv` (kolom `min_famili` 0, 40, 60). **Yang diubah:** daftar gen di `IN (...)`, kelas obat di `c.drug_class`, dan `i.n_gene_families>=60` untuk subset anotasi dalam.
 
-## I. Random forest
+### 8. Random forest
 
 **Konsep:** tiap pohon dilatih pada sampel bootstrap isolat dan hanya melihat sebagian fitur di tiap pemisahan; keputusan akhir adalah rata-rata suara 500 pohon. Pemisahan memilih fitur yang menurunkan **ketidakmurnian Gini** G = 1 − Σpₖ² (dua kelas seimbang: G = 0,5; murni: G = 0).
 
@@ -348,10 +366,8 @@ pi  = permutation_importance(rf, X_test, y_test, scoring='roc_auc', n_repeats=10
 
 **Yang diubah untuk variasi:** `test_size=0.3` (rasio pembagian); `meta.collection_year<=2014` (batas temporal); `feat_all` memakai ambang `P[f].sum()>=10` (jumlah fitur); `n_estimators`, `min_samples_leaf`, `random_state`; `n_repeats` untuk kestabilan importansi; target dalam `cl_names` (tambah kelas obat lain).
 
-## J. PCoA dan klaster Ward (`tools/klaster_pcoa/`)
+### 9. PCoA dan klaster Ward (`tools/klaster_pcoa/`)
 
 **Rumus:** jarak Jaccard antarisolat d = 1 − |A∩B|/|A∪B| dari profil 19 famili gen perolehan; PCoA: B = −½·J·D²·J (J = I − 1/n), lalu eigendekomposisi dan koordinat = vektor eigen × √nilai eigen; klaster Ward pada 5 sumbu PCoA, k = 6; silhouette = (b − a)/max(a, b).
 
 **Python:** `pdist(X,'jaccard')` → `squareform` → `pcoa(D)` (di `core.py`) → `linkage(pc[:,:5],'ward')` → `fcluster(Z,6,'maxclust')` → `silhouette_score(D,lab,metric='precomputed')`. **Keluaran:** `tools/klaster_pcoa/clusters.csv` (klaster tiap isolat), `stats.json` (silhouette 0,255; varians sumbu 1 = 35,7%, sumbu 2 = 9,2%), `figA.png`, `figB.png`. Silhouette 0,255 berarti struktur klaster lemah, jadi pembagian k = 6 bersifat deskriptif. **Yang diubah:** `K=6` jumlah klaster, `pc[:,:5]` jumlah sumbu, daftar `intr` (gen bawaan yang dibuang), dan ambang `M.sum(axis=0)>=10`.
-
-> Catatan: `run.py` memakai huruf Poppins dari `/usr/share/fonts/truetype/google-fonts/`; hapus baris `fm.fontManager.addfont` dan `font.family` bila font itu tidak ada.

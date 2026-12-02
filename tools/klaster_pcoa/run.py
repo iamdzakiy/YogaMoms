@@ -5,8 +5,9 @@ import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from matplotlib.patches import Rectangle,Ellipse
-for p in ['Regular','Medium','Bold']: fm.fontManager.addfont(f'/usr/share/fonts/truetype/google-fonts/Poppins-{p}.ttf')
-plt.rcParams['font.family']='Poppins'
+import glob
+for ttf in glob.glob('/usr/share/fonts/**/Poppins-*.ttf', recursive=True): fm.fontManager.addfont(ttf)   # opsional; bila tidak ada, matplotlib memakai DejaVu Sans
+if any(f.name=='Poppins' for f in fm.fontManager.ttflist): plt.rcParams['font.family']='Poppins'
 iso,A=load(); X=A.values.astype(bool)
 D=squareform(pdist(X,'jaccard')); pc,ev=pcoa(D)
 Z=linkage(pc[:,:5],'ward'); K=6

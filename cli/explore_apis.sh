@@ -5,7 +5,7 @@
 # Pakai:  bash cli/explore_apis.sh      (butuh: curl, jq)
 # =====================================================================
 set -uo pipefail
-UA="BI4118-student-project (${PROJECT_CONTACT:-isi-email@students.itb.ac.id})"
+UA="BI4118-student-project (${PROJECT_CONTACT:-10423020@mahasiswa.itb.ac.id})"
 c() { curl -sS --max-time 60 -A "$UA" "$@"; }
 hr() { printf '\n==== %s ====\n' "$1"; }
 

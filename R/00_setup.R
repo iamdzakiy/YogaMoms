@@ -32,7 +32,7 @@ CFG <- list(
   tahun_min          = 2010,
   tahun_maks         = as.integer(format(Sys.Date(), "%Y")),
   req_per_detik      = 3,          # sopan ke server: maks. 3 request per detik
-  contact            = Sys.getenv("PROJECT_CONTACT", "isi-email-kalian@students.itb.ac.id"),
+  contact            = Sys.getenv("PROJECT_CONTACT", "10423020@mahasiswa.itb.ac.id"),
   db_path            = Sys.getenv("AMR_DB", "db/amr_kp.sqlite")
 )
 if (!exists("params")) params <- list(unduh_ulang = TRUE, pakai_pubmed = TRUE)   # dipakai saat knit; di script biasa selalu unduh

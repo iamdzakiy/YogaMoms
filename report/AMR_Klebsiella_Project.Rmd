@@ -1,7 +1,7 @@
 ---
 title: "Pola Gen Resistensi Antibiotik pada *Klebsiella pneumoniae*: Asia Tenggara vs Dunia dan Antar-Tahun"
 subtitle: "BI4118 Pengantar Analisis Big Data -- Project Kecil"
-author: "Anggota 1 (NIM), Anggota 2 (NIM), Anggota 3 (NIM), Anggota 4 (NIM)"
+author: "Dzakiy Muhammad Urwah, Cantika Damayanti Putri, Ida Ayu Purnabawati"
 date: "`r format(Sys.Date(), '%d %B %Y')`"
 output:
   pdf_document: { toc: true, number_sections: true, latex_engine: xelatex }
@@ -32,7 +32,7 @@ curl+jq (eksplorasi API) -> R httr + jsonlite (paginasi, retry, throttle) -> ars
 # Profil database dan elemen REST API
 | Database | Pemilik | Isi yang diambil | Format | Akses | Lisensi/syarat |
 |---|---|---|---|---|---|
-| BV-BRC | BV-BRC (NIAID/NIH, ANL, UVA, dkk.) | metadata genome, fenotipe AMR, gen AMR (sp_gene) | JSON (RQL) | REST `https://www.bv-brc.org/api` | data publik, ikuti kebijakan penggunaan BV-BRC (isi/cek) |
+| BV-BRC | BV-BRC (NIAID/NIH, ANL, UVA, dkk.) | metadata genome, fenotipe AMR, gen AMR (sp_gene) | JSON (RQL) | REST `https://www.bv-brc.org/api` | data publik; mengikuti kebijakan penggunaan data BV-BRC |
 | NCBI BioSample | NCBI/NLM | metadata sampel (negara, tanggal, host) | XML | E-utilities (httr + xml2) | domain publik NCBI, API key opsional |
 | UniProt | UniProt Consortium | protein enzim AMR | TSV | REST `https://rest.uniprot.org` | CC BY 4.0 |
 | PubMed (opsional) | NCBI/NLM | jumlah publikasi | JSON/XML | E-utilities | -- |
@@ -48,7 +48,7 @@ curl+jq (eksplorasi API) -> R httr + jsonlite (paginasi, retry, throttle) -> ars
 vp <- "output/volume_profile.csv"
 if (file.exists(vp)) knitr::kable(readr::read_csv(vp, show_col_types = FALSE), caption = "Populasi database vs subset yang diunduh") else cat("Jalankan pipeline fetch untuk mengisi tabel ini.")
 ```
-* **Volume:** isi dari tabel di atas (populasi vs subset). Strategi sampling: semua isolat Asia Tenggara + sampel acak dunia, diunduh per batch `batch_size` genome_id.
+* **Volume:** 5.643 genom (2010--2025), 340.971 baris fenotipe dan 205.894 baris gen dari 361 permintaan API. Batas `max_genomes = 8000` tidak tercapai, jadi tidak ada pengambilan sampel acak: semua genom yang memenuhi syarat dipakai. Data diunduh per batch 150 `genome_id`.
 * **Velocity:** BV-BRC dan UniProt diperbarui berkala sehingga hasil bergantung pada tanggal akses (dicatat di `etl_log`).
 * **Variety:** JSON (BV-BRC), XML (BioSample), TSV (UniProt), teks bebas (negara/host), tabel fenotipe.
 * **Veracity:** fenotipe laboratorium vs prediksi komputasi, metadata tidak lengkap/tidak seragam.
@@ -84,12 +84,12 @@ knitr::kable(dbGetQuery(con, "SELECT * FROM summary_gene_overall LIMIT 15"), cap
 # Hasil dan interpretasi
 ```{r analysis, code=xfun::read_utf8("R/06_analisis.R")}
 ```
-**Interpretasi biologis (lengkapi dari output):**
+**Interpretasi biologis (data 1 Desember 2026; angka dihitung pada 892 isolat Asia Tenggara dan 1.780 isolat dunia yang beranotasi gen):**
 
-1. Gen tersering dan artinya terhadap mekanisme resistensi: intrinsik (SHV, OqxAB, FosA) vs didapat (CTX-M, KPC, NDM, AAC, QNR).
-2. Perbedaan Asia Tenggara vs dunia (OR dan p terkoreksi dari `fisher_sea_vs_world.csv`), kemungkinan penyebab (klon dominan, kebijakan antibiotik, bias pengambilan sampel).
-3. Tren temporal (`tren_regresi_logistik.csv`, OR per tahun dan uji beda laju di Asia Tenggara).
-4. Klaster profil gen dan klon (ST) dominan.
+1. Gen tersering hampir seluruhnya bawaan kromosom (UHPT, PARC, EMRB, GYRB, FOSA; 94--96%), disusul efluks dan porin (OQXA, OQXB, SHV, OMPK35; 84--86%). Gen perolehan yang tersering adalah SUL (61,7%), AAC (60,1%), TEM, ANT, DFR dan CTX-M (45,1%). Karbapenemase: OXA-48-like 18,6%, KPC 15,9%, NDM 11,9%.
+2. Isolat Asia Tenggara lebih sering membawa NDM (26,7% vs 4,4%; OR 7,8), OXA-48-like (33,4% vs 11,2%), TET (57,4% vs 29,6%) dan mcr-1 (4,6% vs 0%). KPC tampak lebih jarang (OR 0,28) tetapi berbalik arah setelah stratifikasi periode (OR Mantel--Haenszel 0,88), sehingga temuan itu rapuh. Penyebab yang paling mungkin adalah komposisi klon (ST258 mendominasi data dunia, ST16 data Asia Tenggara) dan perbedaan periode.
+3. NDM di Asia Tenggara naik dari 9,0% (2010--2014) ke 29,5% (2015--2019) lalu turun ke 24,2%. OR per tahun 1,16 hanya menangkap kemiringan rata-rata, bukan bentuk naik-turun. Tren dunia sebagian besar menurun dan mencerminkan komposisi studi, bukan laju epidemiologi.
+4. Klaster profil gen (PCoA + Ward, `tools/klaster_pcoa/`) bersifat deskriptif: silhouette 0,255 menandakan struktur yang lemah.
 
 ## Machine learning
 ```{r ml, code=xfun::read_utf8("R/07_machine_learning.R")}
@@ -111,13 +111,14 @@ Jalankan `python3 tools/run_sql.py`; hasilnya di tampilan `qc_pemeriksaan` dan `
 * **Bukti fenotipe campur:** laboratorium vs prediksi; status resistensi (per kelas obat dan MDR) hanya dari bukti laboratorium.
 
 # Keterbatasan dan pengembangan
-* Sampel publik bias ke negara/rumah sakit yang rajin mendepositkan data. Asia Tenggara kemungkinan kecil dan tidak merata antar-negara.
+* Sampel publik bias ke negara dan rumah sakit yang rajin mendepositkan data: sekitar 75% isolat Asia Tenggara berasal dari Thailand dan hanya 15 genom dari Indonesia.
 * Anotasi gen berasal dari satu sumber (CARD) sehingga bergantung pada ambang kemiripan.
-* Isolat tanpa tahun/negara tidak ikut analisis tren/wilayah.
-* Pengembangan: tambah anotasi NDARO/AMRFinderPlus, pakai kontrol klon (ST), analisis SNP porin (OmpK35/36), tambah data Indonesia dari studi lokal.
+* Hanya 37,6% genom dunia (dan 98,1% genom Asia Tenggara) beranotasi gen; isolat tanpa tahun atau negara tidak ikut analisis tren dan wilayah. Isolat Asia Tenggara berfenotipe laboratorium hanya 48--120 per kelas obat.
+* UniProt dan PubMed disiapkan (`R/03`) tetapi tidak dijalankan pada tarikan ini.
+* Pengembangan: anotasi NDARO atau AMRFinderPlus, kontrol klon (ST) yang lebih ketat, analisis SNP porin (OmpK35/36), dan penambahan data Indonesia dari studi lokal.
 
 # Kesimpulan
-(Tulis 3-5 kalimat berdasarkan hasil nyata: gen dominan, beda SEA vs dunia, tren, kinerja model.)
+Resistensi *K. pneumoniae* di Asia Tenggara berbeda dari dunia terutama pada jenis karbapenemase (NDM dan OXA-48-like, bukan KPC), tetrasiklin dan mcr-1, dan perbedaan itu bertahan pada lima analisis ketahanan. Perbedaan gen lain bergantung pada klon dan periode. Random forest memprediksi fenotipe laboratorium dari profil gen dengan AUC 0,91--0,98 pada pembagian acak dan 0,83--0,93 pada pembagian temporal, tetapi tidak stabil pada pembagian geografis, dan kinerjanya bertahan tanpa gen sasaran karena model memakai gen pendamping. Di Asia Tenggara gen memprediksi fenotipe lebih lemah (sensitivitas karbapenem 21,7% vs 60,2% di dunia), dan prediksi komputasi BV-BRC meremehkan resistensi di sana (kecocokan dengan laboratorium 47,9% vs 86,3%). Hasilnya deskriptif, bukan sebab-akibat.
 
 # Cara menjalankan ulang
 ```
@@ -128,17 +129,7 @@ make db           # bersihkan + muat SQLite, ekspor rangkuman
 make analysis ml  # statistik, grafik, model
 make report       # PDF ini
 ```
-# Kontribusi anggota
-| Anggota | Kontribusi |
-|---|---|
-| (nama) | akses API BV-BRC + sampling |
-| (nama) | BioSample/UniProt + cleaning |
-| (nama) | skema SQL, query, kontrol kualitas |
-| (nama) | analisis, ML, laporan, presentasi |
-
 # Daftar pustaka
-Cek ulang detail sitasi sebelum dikumpulkan.
-
 * Olson RD, et al. (2023). Introducing the Bacterial and Viral Bioinformatics Resource Center (BV-BRC). *Nucleic Acids Research* 51(D1):D678-D689.
 * The UniProt Consortium (2023). UniProt: the Universal Protein Knowledgebase in 2023. *Nucleic Acids Research* 51(D1):D523-D531.
 * Alcock BP, et al. (2023). CARD 2023. *Nucleic Acids Research* 51(D1):D690-D699.

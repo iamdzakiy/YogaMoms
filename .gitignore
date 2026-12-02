@@ -2,3 +2,5 @@ data/raw/
 db/*.sqlite
 .Rhistory
 .Renviron
+__pycache__/
+*.pyc
