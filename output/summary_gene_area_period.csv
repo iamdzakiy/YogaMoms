@@ -1,0 +1,1450 @@
+"gene_family","drug_class","carbapenemase","ambler_class","area","period","n_isolates","n_with_gene","prevalence_pct"
+"",,0,,"Rest of world","2010-2014",1329,206,15.5
+"1",,0,,"Rest of world","2010-2014",1329,651,49
+"2",,0,,"Rest of world","2010-2014",1329,648,48.8
+"3",,0,,"Rest of world","2010-2014",1329,528,39.7
+"4",,0,,"Rest of world","2010-2014",1329,430,32.4
+"5",,0,,"Rest of world","2010-2014",1329,140,10.5
+"6",,0,,"Rest of world","2010-2014",1329,23,1.7
+"7",,0,,"Rest of world","2010-2014",1329,2,0.2
+"8",,0,,"Rest of world","2010-2014",1329,1,0.1
+"AAC","aminoglycoside",0,,"Rest of world","2010-2014",1329,899,67.6
+"ABEM",,0,,"Rest of world","2010-2014",1329,3,0.2
+"ACC-4",,0,,"Rest of world","2010-2014",1329,2,0.2
+"ACRA",,0,,"Rest of world","2010-2014",1329,1226,92.2
+"ACRA_1",,0,,"Rest of world","2010-2014",1329,604,45.4
+"ACRA_2",,0,,"Rest of world","2010-2014",1329,266,20
+"ACRA_3",,0,,"Rest of world","2010-2014",1329,4,0.3
+"ACRA_4",,0,,"Rest of world","2010-2014",1329,1,0.1
+"ACRB",,0,,"Rest of world","2010-2014",1329,1225,92.2
+"ACRB_1",,0,,"Rest of world","2010-2014",1329,569,42.8
+"ACRB_2",,0,,"Rest of world","2010-2014",1329,660,49.7
+"ACRB_3",,0,,"Rest of world","2010-2014",1329,619,46.6
+"ACRB_4",,0,,"Rest of world","2010-2014",1329,207,15.6
+"ACRB_5",,0,,"Rest of world","2010-2014",1329,1,0.1
+"ACRD",,0,,"Rest of world","2010-2014",1329,6,0.5
+"ACRE",,0,,"Rest of world","2010-2014",1329,2,0.2
+"ACRF",,0,,"Rest of world","2010-2014",1329,16,1.2
+"ACRR",,0,,"Rest of world","2010-2014",1329,1225,92.2
+"ACRR_1",,0,,"Rest of world","2010-2014",1329,23,1.7
+"ACRR_2",,0,,"Rest of world","2010-2014",1329,8,0.6
+"ACRR_3",,0,,"Rest of world","2010-2014",1329,1,0.1
+"ACRS",,0,,"Rest of world","2010-2014",1329,1,0.1
+"ADC-2",,0,,"Rest of world","2010-2014",1329,1,0.1
+"ADEB",,0,,"Rest of world","2010-2014",1329,1,0.1
+"ADEG",,0,,"Rest of world","2010-2014",1329,1,0.1
+"ADEJ",,0,,"Rest of world","2010-2014",1329,1,0.1
+"ADER",,0,,"Rest of world","2010-2014",1329,2,0.2
+"ADIY",,0,,"Rest of world","2010-2014",1329,4,0.3
+"ALAS",,0,,"Rest of world","2010-2014",1329,1296,97.5
+"AMPC",,0,,"Rest of world","2010-2014",1329,75,5.6
+"AMPC_1",,0,,"Rest of world","2010-2014",1329,2,0.2
+"AMPC_2",,0,,"Rest of world","2010-2014",1329,2,0.2
+"ANT","aminoglycoside",0,,"Rest of world","2010-2014",1329,661,49.7
+"APH","aminoglycoside",0,,"Rest of world","2010-2014",1329,689,51.8
+"ARNA",,0,,"Rest of world","2010-2014",1329,4,0.3
+"ARNC",,0,,"Rest of world","2010-2014",1329,855,64.3
+"ARNT",,0,,"Rest of world","2010-2014",1329,894,67.3
+"ARR-2",,0,,"Rest of world","2010-2014",1329,41,3.1
+"ARR-3",,0,,"Rest of world","2010-2014",1329,47,3.5
+"BACA",,0,,"Rest of world","2010-2014",1329,1223,92
+"BAER",,0,,"Rest of world","2010-2014",1329,1258,94.7
+"BAER_1",,0,,"Rest of world","2010-2014",1329,1,0.1
+"BAES",,0,,"Rest of world","2010-2014",1329,6,0.5
+"BCR_2",,0,,"Rest of world","2010-2014",1329,4,0.3
+"BCR_3",,0,,"Rest of world","2010-2014",1329,5,0.4
+"BEPD",,0,,"Rest of world","2010-2014",1329,35,2.6
+"BEPE",,0,,"Rest of world","2010-2014",1329,337,25.4
+"BEPE_1",,0,,"Rest of world","2010-2014",1329,155,11.7
+"BEPE_2",,0,,"Rest of world","2010-2014",1329,346,26
+"BEPE_3",,0,,"Rest of world","2010-2014",1329,6,0.5
+"BEPE_4",,0,,"Rest of world","2010-2014",1329,1,0.1
+"BEPF",,0,,"Rest of world","2010-2014",1329,835,62.8
+"BEPF_1",,0,,"Rest of world","2010-2014",1329,4,0.3
+"BLE",,0,,"Rest of world","2010-2014",1329,27,2
+"BLM",,0,,"Rest of world","2010-2014",1329,46,3.5
+"BM3R1",,0,,"Rest of world","2010-2014",1329,105,7.9
+"BPEF",,0,,"Rest of world","2010-2014",1329,19,1.4
+"CARB-3",,0,,"Rest of world","2010-2014",1329,1,0.1
+"CAT","phenicol",0,,"Rest of world","2010-2014",1329,745,56.1
+"CCRB",,0,,"Rest of world","2010-2014",1329,79,5.9
+"CIRA_1",,0,,"Rest of world","2010-2014",1329,5,0.4
+"CIRA_2",,0,,"Rest of world","2010-2014",1329,7,0.5
+"CITA",,0,,"Rest of world","2010-2014",1329,194,14.6
+"CITA_1",,0,,"Rest of world","2010-2014",1329,111,8.4
+"CITA_2",,0,,"Rest of world","2010-2014",1329,39,2.9
+"CMLA1",,0,,"Rest of world","2010-2014",1329,25,1.9
+"CMLA2",,0,,"Rest of world","2010-2014",1329,285,21.4
+"CMLA2_1",,0,,"Rest of world","2010-2014",1329,1,0.1
+"CMLA2_2",,0,,"Rest of world","2010-2014",1329,8,0.6
+"CMY","cephalosporin",0,"C","Rest of world","2010-2014",1329,23,1.7
+"CPXA",,0,,"Rest of world","2010-2014",1329,1277,96.1
+"CPXR",,0,,"Rest of world","2010-2014",1329,1226,92.2
+"CRP",,0,,"Rest of world","2010-2014",1329,1280,96.3
+"CRP_1",,0,,"Rest of world","2010-2014",1329,1,0.1
+"CRP_2",,0,,"Rest of world","2010-2014",1329,1,0.1
+"CSRA",,0,,"Rest of world","2010-2014",1329,868,65.3
+"CTX-M","cephalosporin",0,"A","Rest of world","2010-2014",1329,577,43.4
+"CYSB",,0,,"Rest of world","2010-2014",1329,1296,97.5
+"DDLA",,0,,"Rest of world","2010-2014",1329,855,64.3
+"DFR","folate pathway inhibitor",0,,"Rest of world","2010-2014",1329,642,48.3
+"DHA","cephalosporin",0,"C","Rest of world","2010-2014",1329,66,5
+"DHFRI",,0,,"Rest of world","2010-2014",1329,42,3.2
+"DHFRI_1",,0,,"Rest of world","2010-2014",1329,3,0.2
+"DHFRI_2",,0,,"Rest of world","2010-2014",1329,3,0.2
+"EMRA",,0,,"Rest of world","2010-2014",1329,1242,93.5
+"EMRB",,0,,"Rest of world","2010-2014",1329,1279,96.2
+"EMRB_1",,0,,"Rest of world","2010-2014",1329,383,28.8
+"EMRB_2",,0,,"Rest of world","2010-2014",1329,311,23.4
+"EMRB_3",,0,,"Rest of world","2010-2014",1329,32,2.4
+"EMRB_4",,0,,"Rest of world","2010-2014",1329,1,0.1
+"EMRD",,0,,"Rest of world","2010-2014",1329,1317,99.1
+"EMRE",,0,,"Rest of world","2010-2014",1329,395,29.7
+"EMRE_1",,0,,"Rest of world","2010-2014",1329,8,0.6
+"EMRE_2",,0,,"Rest of world","2010-2014",1329,23,1.7
+"EMRE_3",,0,,"Rest of world","2010-2014",1329,1,0.1
+"EMRK",,0,,"Rest of world","2010-2014",1329,3,0.2
+"EMRR",,0,,"Rest of world","2010-2014",1329,1219,91.7
+"EMRY",,0,,"Rest of world","2010-2014",1329,1,0.1
+"EPTA_2",,0,,"Rest of world","2010-2014",1329,11,0.8
+"EPTB",,0,,"Rest of world","2010-2014",1329,876,65.9
+"EPTB_1",,0,,"Rest of world","2010-2014",1329,2,0.2
+"EREA2",,0,,"Rest of world","2010-2014",1329,16,1.2
+"EREB",,0,,"Rest of world","2010-2014",1329,9,0.7
+"ERM",,0,,"Rest of world","2010-2014",1329,1,0.1
+"ERMB",,0,,"Rest of world","2010-2014",1329,4,0.3
+"ERMC'",,0,,"Rest of world","2010-2014",1329,1,0.1
+"EVGA",,0,,"Rest of world","2010-2014",1329,2,0.2
+"EVGA_2",,0,,"Rest of world","2010-2014",1329,2,0.2
+"EVGS",,0,,"Rest of world","2010-2014",1329,11,0.8
+"EVGS_2",,0,,"Rest of world","2010-2014",1329,1,0.1
+"FABI",,0,,"Rest of world","2010-2014",1329,2,0.2
+"FLOR",,0,,"Rest of world","2010-2014",1329,17,1.3
+"FOLP",,0,,"Rest of world","2010-2014",1329,1262,95
+"FOLP_1",,0,,"Rest of world","2010-2014",1329,38,2.9
+"FOLP_2",,0,,"Rest of world","2010-2014",1329,575,43.3
+"FOLP_3",,0,,"Rest of world","2010-2014",1329,128,9.6
+"FOLP_4",,0,,"Rest of world","2010-2014",1329,9,0.7
+"FOSA","fosfomycin",0,,"Rest of world","2010-2014",1329,1279,96.2
+"FRP",,0,,"Rest of world","2010-2014",1329,22,1.7
+"FSR_2",,0,,"Rest of world","2010-2014",1329,1,0.1
+"FTSI_1",,0,,"Rest of world","2010-2014",1329,87,6.5
+"FTSI_2",,0,,"Rest of world","2010-2014",1329,292,22
+"FTSI_3",,0,,"Rest of world","2010-2014",1329,243,18.3
+"FTSI_4",,0,,"Rest of world","2010-2014",1329,256,19.3
+"FYUA",,0,,"Rest of world","2010-2014",1329,479,36
+"GADE",,0,,"Rest of world","2010-2014",1329,3,0.2
+"GADW",,0,,"Rest of world","2010-2014",1329,3,0.2
+"GADX",,0,,"Rest of world","2010-2014",1329,2,0.2
+"GLMM",,0,,"Rest of world","2010-2014",1329,3,0.2
+"GLPT",,0,,"Rest of world","2010-2014",1329,1268,95.4
+"GLPT_1",,0,,"Rest of world","2010-2014",1329,8,0.6
+"GLPT_2",,0,,"Rest of world","2010-2014",1329,15,1.1
+"GLPT_3",,0,,"Rest of world","2010-2014",1329,12,0.9
+"GYRA",,0,,"Rest of world","2010-2014",1329,1280,96.3
+"GYRA_1",,0,,"Rest of world","2010-2014",1329,1,0.1
+"GYRB",,0,,"Rest of world","2010-2014",1329,1306,98.3
+"H-NS",,0,,"Rest of world","2010-2014",1329,1215,91.4
+"HNS",,0,,"Rest of world","2010-2014",1329,30,2.3
+"HNS_1",,0,,"Rest of world","2010-2014",1329,3,0.2
+"HNS_2",,0,,"Rest of world","2010-2014",1329,11,0.8
+"HNS_3",,0,,"Rest of world","2010-2014",1329,12,0.9
+"HPH",,0,,"Rest of world","2010-2014",1329,4,0.3
+"IMP","carbapenem",1,"B","Rest of world","2010-2014",1329,3,0.2
+"KDPE",,0,,"Rest of world","2010-2014",1329,1280,96.3
+"KPC","carbapenem",1,"A","Rest of world","2010-2014",1329,341,25.7
+"LEN-16",,0,,"Rest of world","2010-2014",1329,1,0.1
+"LEN-18",,0,,"Rest of world","2010-2014",1329,2,0.2
+"LEUO",,0,,"Rest of world","2010-2014",1329,1280,96.3
+"LEUO_1",,0,,"Rest of world","2010-2014",1329,103,7.8
+"LEUO_2",,0,,"Rest of world","2010-2014",1329,422,31.8
+"LEUO_3",,0,,"Rest of world","2010-2014",1329,328,24.7
+"LNUB",,0,,"Rest of world","2010-2014",1329,1,0.1
+"LPTD",,0,,"Rest of world","2010-2014",1329,876,65.9
+"LPTD_1",,0,,"Rest of world","2010-2014",1329,2,0.2
+"MARA",,0,,"Rest of world","2010-2014",1329,1238,93.2
+"MARA_1",,0,,"Rest of world","2010-2014",1329,447,33.6
+"MARA_2",,0,,"Rest of world","2010-2014",1329,359,27
+"MARA_3",,0,,"Rest of world","2010-2014",1329,46,3.5
+"MARR",,0,,"Rest of world","2010-2014",1329,1240,93.3
+"MARR_1",,0,,"Rest of world","2010-2014",1329,346,26
+"MARR_2",,0,,"Rest of world","2010-2014",1329,492,37
+"MDFA",,0,,"Rest of world","2010-2014",1329,1280,96.3
+"MDFA_1",,0,,"Rest of world","2010-2014",1329,2,0.2
+"MDFA_2",,0,,"Rest of world","2010-2014",1329,1,0.1
+"MDTA",,0,,"Rest of world","2010-2014",1329,1222,91.9
+"MDTB",,0,,"Rest of world","2010-2014",1329,1222,91.9
+"MDTC",,0,,"Rest of world","2010-2014",1329,1206,90.7
+"MDTC_1",,0,,"Rest of world","2010-2014",1329,856,64.4
+"MDTC_2",,0,,"Rest of world","2010-2014",1329,855,64.3
+"MDTC_3",,0,,"Rest of world","2010-2014",1329,2,0.2
+"MDTD",,0,,"Rest of world","2010-2014",1329,1258,94.7
+"MDTE",,0,,"Rest of world","2010-2014",1329,5,0.4
+"MDTE_3",,0,,"Rest of world","2010-2014",1329,1,0.1
+"MDTF",,0,,"Rest of world","2010-2014",1329,6,0.5
+"MDTG",,0,,"Rest of world","2010-2014",1329,1223,92
+"MDTH",,0,,"Rest of world","2010-2014",1329,1245,93.7
+"MDTI",,0,,"Rest of world","2010-2014",1329,856,64.4
+"MDTJ",,0,,"Rest of world","2010-2014",1329,855,64.3
+"MDTJ_1",,0,,"Rest of world","2010-2014",1329,1,0.1
+"MDTJ_2",,0,,"Rest of world","2010-2014",1329,1,0.1
+"MDTK",,0,,"Rest of world","2010-2014",1329,1221,91.9
+"MDTK_1",,0,,"Rest of world","2010-2014",1329,12,0.9
+"MDTK_2",,0,,"Rest of world","2010-2014",1329,15,1.1
+"MDTL",,0,,"Rest of world","2010-2014",1329,6,0.5
+"MDTM",,0,,"Rest of world","2010-2014",1329,7,0.5
+"MDTN",,0,,"Rest of world","2010-2014",1329,2,0.2
+"MDTO",,0,,"Rest of world","2010-2014",1329,6,0.5
+"MDTP",,0,,"Rest of world","2010-2014",1329,18,1.4
+"MDTP_1",,0,,"Rest of world","2010-2014",1329,481,36.2
+"MDTP_2",,0,,"Rest of world","2010-2014",1329,362,27.2
+"MDTP_3",,0,,"Rest of world","2010-2014",1329,1,0.1
+"MEFB",,0,,"Rest of world","2010-2014",1329,24,1.8
+"MEXB_1",,0,,"Rest of world","2010-2014",1329,1,0.1
+"MEXB_3",,0,,"Rest of world","2010-2014",1329,1,0.1
+"MEXK",,0,,"Rest of world","2010-2014",1329,2,0.2
+"MFD",,0,,"Rest of world","2010-2014",1329,1280,96.3
+"MGRB","polymyxin",0,,"Rest of world","2010-2014",1329,2,0.2
+"MPHA",,0,,"Rest of world","2010-2014",1329,386,29
+"MRX",,0,,"Rest of world","2010-2014",1329,383,28.8
+"MSBA",,0,,"Rest of world","2010-2014",1329,1248,93.9
+"MSBA_1",,0,,"Rest of world","2010-2014",1329,368,27.7
+"MSBA_2",,0,,"Rest of world","2010-2014",1329,472,35.5
+"MSRE",,0,,"Rest of world","2010-2014",1329,82,6.2
+"MURA",,0,,"Rest of world","2010-2014",1329,1290,97.1
+"NDM","carbapenem",1,"B","Rest of world","2010-2014",1329,63,4.7
+"NEO",,0,,"Rest of world","2010-2014",1329,233,17.5
+"NFSA",,0,,"Rest of world","2010-2014",1329,1254,94.4
+"NFSA_2",,0,,"Rest of world","2010-2014",1329,1,0.1
+"OKP-B-5",,0,,"Rest of world","2010-2014",1329,1,0.1
+"OKP-B-6",,0,,"Rest of world","2010-2014",1329,2,0.2
+"OMP36",,0,,"Rest of world","2010-2014",1329,21,1.6
+"OMPA",,0,,"Rest of world","2010-2014",1329,876,65.9
+"OMPA_1",,0,,"Rest of world","2010-2014",1329,1,0.1
+"OMPC",,0,,"Rest of world","2010-2014",1329,22,1.7
+"OMPC_2",,0,,"Rest of world","2010-2014",1329,3,0.2
+"OMPC_3",,0,,"Rest of world","2010-2014",1329,8,0.6
+"OMPF",,0,,"Rest of world","2010-2014",1329,39,2.9
+"OMPF_1",,0,,"Rest of world","2010-2014",1329,3,0.2
+"OMPF_2",,0,,"Rest of world","2010-2014",1329,1,0.1
+"OMPK35","porin (multi)",0,,"Rest of world","2010-2014",1329,1218,91.6
+"OMPK36","porin (multi)",0,,"Rest of world","2010-2014",1329,1035,77.9
+"OMPN_1",,0,,"Rest of world","2010-2014",1329,346,26
+"OMPN_2",,0,,"Rest of world","2010-2014",1329,531,40
+"OMPN_3",,0,,"Rest of world","2010-2014",1329,21,1.6
+"OMPN_4",,0,,"Rest of world","2010-2014",1329,1,0.1
+"OQXA","efflux (multi)",0,,"Rest of world","2010-2014",1329,1195,89.9
+"OQXB","efflux (multi)",0,,"Rest of world","2010-2014",1329,1194,89.8
+"OXA-48-LIKE","carbapenem",1,"D","Rest of world","2010-2014",1329,177,13.3
+"OXA-OTHER","penicillin/BLI",0,"D","Rest of world","2010-2014",1329,688,51.8
+"OXY-4-1",,0,,"Rest of world","2010-2014",1329,2,0.2
+"P",,0,,"Rest of world","2010-2014",1329,13,1
+"PARC",,0,,"Rest of world","2010-2014",1329,1290,97.1
+"PARE",,0,,"Rest of world","2010-2014",1329,1290,97.1
+"PATA",,0,,"Rest of world","2010-2014",1329,1258,94.7
+"PEPIP",,0,,"Rest of world","2010-2014",1329,7,0.5
+"PHOP",,0,,"Rest of world","2010-2014",1329,1245,93.7
+"PHOP_1",,0,,"Rest of world","2010-2014",1329,7,0.5
+"PHOP_2",,0,,"Rest of world","2010-2014",1329,12,0.9
+"PHOP_3",,0,,"Rest of world","2010-2014",1329,15,1.1
+"PHOP_4",,0,,"Rest of world","2010-2014",1329,1,0.1
+"PIPB2",,0,,"Rest of world","2010-2014",1329,166,12.5
+"PIPB2_1",,0,,"Rest of world","2010-2014",1329,2,0.2
+"PIPB2_2",,0,,"Rest of world","2010-2014",1329,2,0.2
+"PMRB",,0,,"Rest of world","2010-2014",1329,5,0.4
+"PMRC",,0,,"Rest of world","2010-2014",1329,7,0.5
+"PMRE",,0,,"Rest of world","2010-2014",1329,4,0.3
+"PMRF",,0,,"Rest of world","2010-2014",1329,1223,92
+"QACA",,0,,"Rest of world","2010-2014",1329,7,0.5
+"QACH",,0,,"Rest of world","2010-2014",1329,37,2.8
+"QEPA",,0,,"Rest of world","2010-2014",1329,7,0.5
+"QNR","fluoroquinolone",0,,"Rest of world","2010-2014",1329,410,30.9
+"RAMA",,0,,"Rest of world","2010-2014",1329,1141,85.9
+"RAMA_1",,0,,"Rest of world","2010-2014",1329,19,1.4
+"RAMA_2",,0,,"Rest of world","2010-2014",1329,19,1.4
+"RAMR",,0,,"Rest of world","2010-2014",1329,1148,86.4
+"RMT","aminoglycoside",0,,"Rest of world","2010-2014",1329,100,7.5
+"ROBA",,0,,"Rest of world","2010-2014",1329,1222,91.9
+"ROB_1",,0,,"Rest of world","2010-2014",1329,3,0.2
+"ROB_2",,0,,"Rest of world","2010-2014",1329,4,0.3
+"ROB_3",,0,,"Rest of world","2010-2014",1329,14,1.1
+"ROB_4",,0,,"Rest of world","2010-2014",1329,14,1.1
+"ROSA",,0,,"Rest of world","2010-2014",1329,47,3.5
+"ROSB",,0,,"Rest of world","2010-2014",1329,3,0.2
+"RPOB",,0,,"Rest of world","2010-2014",1329,1306,98.3
+"SAT-1",,0,,"Rest of world","2010-2014",1329,17,1.3
+"SHV","penicillin/BLI",0,"A","Rest of world","2010-2014",1329,1212,91.2
+"SOXR",,0,,"Rest of world","2010-2014",1329,1279,96.2
+"SOXS",,0,,"Rest of world","2010-2014",1329,1223,92
+"SOXS_1",,0,,"Rest of world","2010-2014",1329,14,1.1
+"SOXS_2",,0,,"Rest of world","2010-2014",1329,5,0.4
+"SOXS_3",,0,,"Rest of world","2010-2014",1329,13,1
+"SOXS_4",,0,,"Rest of world","2010-2014",1329,13,1
+"SOXS_5",,0,,"Rest of world","2010-2014",1329,16,1.2
+"SOXS_6",,0,,"Rest of world","2010-2014",1329,5,0.4
+"SOXS_8",,0,,"Rest of world","2010-2014",1329,2,0.2
+"STR",,0,,"Rest of world","2010-2014",1329,229,17.2
+"STR_1",,0,,"Rest of world","2010-2014",1329,6,0.5
+"STR_2",,0,,"Rest of world","2010-2014",1329,6,0.5
+"SUL","folate pathway inhibitor",0,,"Rest of world","2010-2014",1329,879,66.1
+"TEM","penicillin/BLI",0,"A","Rest of world","2010-2014",1329,686,51.6
+"TET","tetracycline",0,,"Rest of world","2010-2014",1329,393,29.6
+"TOLC",,0,,"Rest of world","2010-2014",1329,9,0.7
+"TUF",,0,,"Rest of world","2010-2014",1329,7,0.5
+"TUF1",,0,,"Rest of world","2010-2014",1329,27,2
+"TUF1_1",,0,,"Rest of world","2010-2014",1329,10,0.8
+"TUF1_2",,0,,"Rest of world","2010-2014",1329,10,0.8
+"TUFA",,0,,"Rest of world","2010-2014",1329,1,0.1
+"UHPT",,0,,"Rest of world","2010-2014",1329,1316,99
+"UHPT_1",,0,,"Rest of world","2010-2014",1329,2,0.2
+"UPPP",,0,,"Rest of world","2010-2014",1329,57,4.3
+"VAGC",,0,,"Rest of world","2010-2014",1329,15,1.1
+"VAGC_1",,0,,"Rest of world","2010-2014",1329,2,0.2
+"VAGC_2",,0,,"Rest of world","2010-2014",1329,2,0.2
+"VGAC",,0,,"Rest of world","2010-2014",1329,685,51.5
+"VIM","carbapenem",1,"B","Rest of world","2010-2014",1329,46,3.5
+"YCEL",,0,,"Rest of world","2010-2014",1329,35,2.6
+"YCEL_2",,0,,"Rest of world","2010-2014",1329,1,0.1
+"YDHC_2",,0,,"Rest of world","2010-2014",1329,1,0.1
+"YGJG",,0,,"Rest of world","2010-2014",1329,27,2
+"YHES_4",,0,,"Rest of world","2010-2014",1329,9,0.7
+"YHES_5",,0,,"Rest of world","2010-2014",1329,40,3
+"YIBH_1",,0,,"Rest of world","2010-2014",1329,115,8.7
+"YIBH_2",,0,,"Rest of world","2010-2014",1329,258,19.4
+"YIBH_3",,0,,"Rest of world","2010-2014",1329,194,14.6
+"YIBH_4",,0,,"Rest of world","2010-2014",1329,142,10.7
+"YIBH_5",,0,,"Rest of world","2010-2014",1329,65,4.9
+"YIBH_6",,0,,"Rest of world","2010-2014",1329,56,4.2
+"YIBH_7",,0,,"Rest of world","2010-2014",1329,14,1.1
+"YIBH_8",,0,,"Rest of world","2010-2014",1329,1,0.1
+"YMFD",,0,,"Rest of world","2010-2014",1329,35,2.6
+"YOJI",,0,,"Rest of world","2010-2014",1329,1278,96.2
+"YOKD",,0,,"Rest of world","2010-2014",1329,267,20.1
+"YUSO",,0,,"Rest of world","2010-2014",1329,808,60.8
+"YUSO_1",,0,,"Rest of world","2010-2014",1329,25,1.9
+"YUSO_2",,0,,"Rest of world","2010-2014",1329,18,1.4
+"YYCF",,0,,"Rest of world","2010-2014",1329,35,2.6
+"Z",,0,,"Rest of world","2010-2014",1329,1,0.1
+"",,0,,"Rest of world","2015-2019",349,3,0.9
+"AAC","aminoglycoside",0,,"Rest of world","2015-2019",349,131,37.5
+"ACRA",,0,,"Rest of world","2015-2019",349,345,98.9
+"ACRB",,0,,"Rest of world","2015-2019",349,345,98.9
+"ACRD",,0,,"Rest of world","2015-2019",349,77,22.1
+"ACRE",,0,,"Rest of world","2015-2019",349,8,2.3
+"ACRF",,0,,"Rest of world","2015-2019",349,1,0.3
+"ACRR",,0,,"Rest of world","2015-2019",349,323,92.6
+"ALAS",,0,,"Rest of world","2015-2019",349,323,92.6
+"ANT","aminoglycoside",0,,"Rest of world","2015-2019",349,86,24.6
+"APH","aminoglycoside",0,,"Rest of world","2015-2019",349,114,32.7
+"ARNC",,0,,"Rest of world","2015-2019",349,25,7.2
+"ARNT",,0,,"Rest of world","2015-2019",349,25,7.2
+"ARR",,0,,"Rest of world","2015-2019",349,1,0.3
+"ARR-2",,0,,"Rest of world","2015-2019",349,24,6.9
+"ARR-3",,0,,"Rest of world","2015-2019",349,24,6.9
+"BACA",,0,,"Rest of world","2015-2019",349,323,92.6
+"BAER",,0,,"Rest of world","2015-2019",349,344,98.6
+"BAES",,0,,"Rest of world","2015-2019",349,4,1.1
+"BLE",,0,,"Rest of world","2015-2019",349,18,5.2
+"CARB-3",,0,,"Rest of world","2015-2019",349,3,0.9
+"CAT","phenicol",0,,"Rest of world","2015-2019",349,75,21.5
+"CFR",,0,,"Rest of world","2015-2019",349,1,0.3
+"CFRA",,0,,"Rest of world","2015-2019",349,1,0.3
+"COBO",,0,,"Rest of world","2015-2019",349,1,0.3
+"CPXA",,0,,"Rest of world","2015-2019",349,323,92.6
+"CPXR",,0,,"Rest of world","2015-2019",349,323,92.6
+"CRCB",,0,,"Rest of world","2015-2019",349,4,1.1
+"CRP",,0,,"Rest of world","2015-2019",349,345,98.9
+"CSRA",,0,,"Rest of world","2015-2019",349,76,21.8
+"CTX-M","cephalosporin",0,"A","Rest of world","2015-2019",349,124,35.5
+"CYSB",,0,,"Rest of world","2015-2019",349,323,92.6
+"DDLA",,0,,"Rest of world","2015-2019",349,25,7.2
+"DFR","folate pathway inhibitor",0,,"Rest of world","2015-2019",349,94,26.9
+"DHA","cephalosporin",0,"C","Rest of world","2015-2019",349,2,0.6
+"EMRA",,0,,"Rest of world","2015-2019",349,344,98.6
+"EMRB",,0,,"Rest of world","2015-2019",349,348,99.7
+"EMRD",,0,,"Rest of world","2015-2019",349,323,92.6
+"EMRR",,0,,"Rest of world","2015-2019",349,322,92.3
+"EPTB",,0,,"Rest of world","2015-2019",349,26,7.4
+"ERM(B)",,0,,"Rest of world","2015-2019",349,14,4
+"ERMB",,0,,"Rest of world","2015-2019",349,14,4
+"FLOR",,0,,"Rest of world","2015-2019",349,20,5.7
+"FOLP",,0,,"Rest of world","2015-2019",349,323,92.6
+"FOSA","fosfomycin",0,,"Rest of world","2015-2019",349,344,98.6
+"FOX",,0,,"Rest of world","2015-2019",349,3,0.9
+"FTSI",,0,,"Rest of world","2015-2019",349,45,12.9
+"FYUA",,0,,"Rest of world","2015-2019",349,79,22.6
+"GLPT",,0,,"Rest of world","2015-2019",349,326,93.4
+"GYRA",,0,,"Rest of world","2015-2019",349,339,97.1
+"GYRB",,0,,"Rest of world","2015-2019",349,326,93.4
+"H-NS",,0,,"Rest of world","2015-2019",349,322,92.3
+"IMP","carbapenem",1,"B","Rest of world","2015-2019",349,1,0.3
+"KDEA",,0,,"Rest of world","2015-2019",349,27,7.7
+"KDPE",,0,,"Rest of world","2015-2019",349,323,92.6
+"KPC","carbapenem",1,"A","Rest of world","2015-2019",349,8,2.3
+"KPNE",,0,,"Rest of world","2015-2019",349,26,7.4
+"KPNF",,0,,"Rest of world","2015-2019",349,27,7.7
+"LEUO",,0,,"Rest of world","2015-2019",349,344,98.6
+"LPTD",,0,,"Rest of world","2015-2019",349,73,20.9
+"MARA",,0,,"Rest of world","2015-2019",349,344,98.6
+"MARR",,0,,"Rest of world","2015-2019",349,344,98.6
+"MDFA",,0,,"Rest of world","2015-2019",349,323,92.6
+"MDSB",,0,,"Rest of world","2015-2019",349,2,0.6
+"MDTA",,0,,"Rest of world","2015-2019",349,321,92
+"MDTB",,0,,"Rest of world","2015-2019",349,322,92.3
+"MDTC",,0,,"Rest of world","2015-2019",349,333,95.4
+"MDTD",,0,,"Rest of world","2015-2019",349,322,92.3
+"MDTG",,0,,"Rest of world","2015-2019",349,323,92.6
+"MDTH",,0,,"Rest of world","2015-2019",349,323,92.6
+"MDTK",,0,,"Rest of world","2015-2019",349,320,91.7
+"MDTM",,0,,"Rest of world","2015-2019",349,6,1.7
+"MDTQ",,0,,"Rest of world","2015-2019",349,73,20.9
+"MEFB",,0,,"Rest of world","2015-2019",349,1,0.3
+"MFD",,0,,"Rest of world","2015-2019",349,323,92.6
+"MPH(A)",,0,,"Rest of world","2015-2019",349,25,7.2
+"MPH(E)",,0,,"Rest of world","2015-2019",349,2,0.6
+"MPHA",,0,,"Rest of world","2015-2019",349,42,12
+"MPRA",,0,,"Rest of world","2015-2019",349,73,20.9
+"MRX",,0,,"Rest of world","2015-2019",349,47,13.5
+"MSBA",,0,,"Rest of world","2015-2019",349,345,98.9
+"MSR(E)",,0,,"Rest of world","2015-2019",349,1,0.3
+"MSRE",,0,,"Rest of world","2015-2019",349,4,1.1
+"MURA",,0,,"Rest of world","2015-2019",349,325,93.1
+"NDM","carbapenem",1,"B","Rest of world","2015-2019",349,14,4
+"NFSA",,0,,"Rest of world","2015-2019",349,323,92.6
+"OKP-B-6",,0,,"Rest of world","2015-2019",349,5,1.4
+"OKP-B-7",,0,,"Rest of world","2015-2019",349,1,0.3
+"OMP36",,0,,"Rest of world","2015-2019",349,3,0.9
+"OMPA",,0,,"Rest of world","2015-2019",349,26,7.4
+"OMPC",,0,,"Rest of world","2015-2019",349,1,0.3
+"OMPF",,0,,"Rest of world","2015-2019",349,1,0.3
+"OMPK35","porin (multi)",0,,"Rest of world","2015-2019",349,306,87.7
+"OMPK36","porin (multi)",0,,"Rest of world","2015-2019",349,231,66.2
+"OMPK37",,0,,"Rest of world","2015-2019",349,27,7.7
+"OQXA","efflux (multi)",0,,"Rest of world","2015-2019",349,313,89.7
+"OQXB","efflux (multi)",0,,"Rest of world","2015-2019",349,313,89.7
+"OXA-48-LIKE","carbapenem",1,"D","Rest of world","2015-2019",349,20,5.7
+"OXA-OTHER","penicillin/BLI",0,"D","Rest of world","2015-2019",349,66,18.9
+"PARC",,0,,"Rest of world","2015-2019",349,344,98.6
+"PARE",,0,,"Rest of world","2015-2019",349,327,93.7
+"PATA",,0,,"Rest of world","2015-2019",349,322,92.3
+"PHOP",,0,,"Rest of world","2015-2019",349,322,92.3
+"PMRF",,0,,"Rest of world","2015-2019",349,322,92.3
+"QACE",,0,,"Rest of world","2015-2019",349,4,1.1
+"QACH",,0,,"Rest of world","2015-2019",349,4,1.1
+"QNR","fluoroquinolone",0,,"Rest of world","2015-2019",349,111,31.8
+"RAMA",,0,,"Rest of world","2015-2019",349,315,90.3
+"RAMR",,0,,"Rest of world","2015-2019",349,314,90
+"RMT","aminoglycoside",0,,"Rest of world","2015-2019",349,24,6.9
+"ROBA",,0,,"Rest of world","2015-2019",349,322,92.3
+"RPOB",,0,,"Rest of world","2015-2019",349,324,92.8
+"RSED",,0,,"Rest of world","2015-2019",349,58,16.6
+"SAT-1",,0,,"Rest of world","2015-2019",349,1,0.3
+"SAT2",,0,,"Rest of world","2015-2019",349,1,0.3
+"SHV","penicillin/BLI",0,"A","Rest of world","2015-2019",349,317,90.8
+"SOXR",,0,,"Rest of world","2015-2019",349,323,92.6
+"SOXS",,0,,"Rest of world","2015-2019",349,323,92.6
+"SUL","folate pathway inhibitor",0,,"Rest of world","2015-2019",349,169,48.4
+"TEM","penicillin/BLI",0,"A","Rest of world","2015-2019",349,129,37
+"TET","tetracycline",0,,"Rest of world","2015-2019",349,101,28.9
+"TUF",,0,,"Rest of world","2015-2019",349,11,3.2
+"UHPT",,0,,"Rest of world","2015-2019",349,345,98.9
+"VGAC",,0,,"Rest of world","2015-2019",349,150,43
+"YGJG",,0,,"Rest of world","2015-2019",349,3,0.9
+"YOJI",,0,,"Rest of world","2015-2019",349,322,92.3
+"",,0,,"Rest of world","2020-2024",102,1,1
+"AAC","aminoglycoside",0,,"Rest of world","2020-2024",102,32,31.4
+"ACRA",,0,,"Rest of world","2020-2024",102,101,99
+"ACRB",,0,,"Rest of world","2020-2024",102,101,99
+"ACRD",,0,,"Rest of world","2020-2024",102,74,72.5
+"ACRE",,0,,"Rest of world","2020-2024",102,1,1
+"ACRF",,0,,"Rest of world","2020-2024",102,4,3.9
+"ACRR",,0,,"Rest of world","2020-2024",102,50,49
+"ALAS",,0,,"Rest of world","2020-2024",102,49,48
+"ANT","aminoglycoside",0,,"Rest of world","2020-2024",102,16,15.7
+"APH","aminoglycoside",0,,"Rest of world","2020-2024",102,32,31.4
+"ARNA",,0,,"Rest of world","2020-2024",102,1,1
+"ARNC",,0,,"Rest of world","2020-2024",102,65,63.7
+"ARNT",,0,,"Rest of world","2020-2024",102,69,67.6
+"ARR-2",,0,,"Rest of world","2020-2024",102,1,1
+"ARR-3",,0,,"Rest of world","2020-2024",102,4,3.9
+"BACA",,0,,"Rest of world","2020-2024",102,49,48
+"BAER",,0,,"Rest of world","2020-2024",102,101,99
+"BAES",,0,,"Rest of world","2020-2024",102,2,2
+"BLE",,0,,"Rest of world","2020-2024",102,24,23.5
+"CAT","phenicol",0,,"Rest of world","2020-2024",102,12,11.8
+"CMY","cephalosporin",0,"C","Rest of world","2020-2024",102,1,1
+"CPXA",,0,,"Rest of world","2020-2024",102,49,48
+"CPXR",,0,,"Rest of world","2020-2024",102,49,48
+"CRP",,0,,"Rest of world","2020-2024",102,101,99
+"CSRA",,0,,"Rest of world","2020-2024",102,79,77.5
+"CTX-M","cephalosporin",0,"A","Rest of world","2020-2024",102,17,16.7
+"CYSB",,0,,"Rest of world","2020-2024",102,49,48
+"DDLA",,0,,"Rest of world","2020-2024",102,67,65.7
+"DFR","folate pathway inhibitor",0,,"Rest of world","2020-2024",102,45,44.1
+"DHA","cephalosporin",0,"C","Rest of world","2020-2024",102,7,6.9
+"EMRA",,0,,"Rest of world","2020-2024",102,101,99
+"EMRB",,0,,"Rest of world","2020-2024",102,101,99
+"EMRD",,0,,"Rest of world","2020-2024",102,49,48
+"EMRR",,0,,"Rest of world","2020-2024",102,49,48
+"EPTB",,0,,"Rest of world","2020-2024",102,66,64.7
+"ERE(A)",,0,,"Rest of world","2020-2024",102,3,2.9
+"ERM(B)",,0,,"Rest of world","2020-2024",102,6,5.9
+"FLOR",,0,,"Rest of world","2020-2024",102,12,11.8
+"FOLP",,0,,"Rest of world","2020-2024",102,50,49
+"FONA",,0,,"Rest of world","2020-2024",102,1,1
+"FOS",,0,,"Rest of world","2020-2024",102,1,1
+"FOSA","fosfomycin",0,,"Rest of world","2020-2024",102,97,95.1
+"FYUA",,0,,"Rest of world","2020-2024",102,34,33.3
+"GLPT",,0,,"Rest of world","2020-2024",102,49,48
+"GYRA",,0,,"Rest of world","2020-2024",102,81,79.4
+"GYRB",,0,,"Rest of world","2020-2024",102,50,49
+"H-NS",,0,,"Rest of world","2020-2024",102,49,48
+"KDEA",,0,,"Rest of world","2020-2024",102,66,64.7
+"KDPE",,0,,"Rest of world","2020-2024",102,49,48
+"KPC","carbapenem",1,"A","Rest of world","2020-2024",102,17,16.7
+"KPNE",,0,,"Rest of world","2020-2024",102,66,64.7
+"KPNF",,0,,"Rest of world","2020-2024",102,66,64.7
+"LEUO",,0,,"Rest of world","2020-2024",102,100,98
+"LPTD",,0,,"Rest of world","2020-2024",102,66,64.7
+"LYSC",,0,,"Rest of world","2020-2024",102,1,1
+"MARA",,0,,"Rest of world","2020-2024",102,99,97.1
+"MARR",,0,,"Rest of world","2020-2024",102,99,97.1
+"MDFA",,0,,"Rest of world","2020-2024",102,49,48
+"MDTA",,0,,"Rest of world","2020-2024",102,49,48
+"MDTB",,0,,"Rest of world","2020-2024",102,49,48
+"MDTC",,0,,"Rest of world","2020-2024",102,101,99
+"MDTD",,0,,"Rest of world","2020-2024",102,49,48
+"MDTG",,0,,"Rest of world","2020-2024",102,49,48
+"MDTH",,0,,"Rest of world","2020-2024",102,49,48
+"MDTK",,0,,"Rest of world","2020-2024",102,49,48
+"MDTL",,0,,"Rest of world","2020-2024",102,1,1
+"MDTM",,0,,"Rest of world","2020-2024",102,1,1
+"MDTQ",,0,,"Rest of world","2020-2024",102,66,64.7
+"MFD",,0,,"Rest of world","2020-2024",102,49,48
+"MGRB","polymyxin",0,,"Rest of world","2020-2024",102,1,1
+"MPH(E)",,0,,"Rest of world","2020-2024",102,1,1
+"MPHA",,0,,"Rest of world","2020-2024",102,5,4.9
+"MPRA",,0,,"Rest of world","2020-2024",102,65,63.7
+"MRX",,0,,"Rest of world","2020-2024",102,25,24.5
+"MSBA",,0,,"Rest of world","2020-2024",102,101,99
+"MSR(E)",,0,,"Rest of world","2020-2024",102,12,11.8
+"MSRE",,0,,"Rest of world","2020-2024",102,8,7.8
+"MURA",,0,,"Rest of world","2020-2024",102,49,48
+"NDM","carbapenem",1,"B","Rest of world","2020-2024",102,2,2
+"NFSA",,0,,"Rest of world","2020-2024",102,49,48
+"OMP36",,0,,"Rest of world","2020-2024",102,1,1
+"OMPA",,0,,"Rest of world","2020-2024",102,70,68.6
+"OMPK35","porin (multi)",0,,"Rest of world","2020-2024",102,49,48
+"OMPK36","porin (multi)",0,,"Rest of world","2020-2024",102,36,35.3
+"OMPK37",,0,,"Rest of world","2020-2024",102,66,64.7
+"OMPS2",,0,,"Rest of world","2020-2024",102,9,8.8
+"OQXA","efflux (multi)",0,,"Rest of world","2020-2024",102,89,87.3
+"OQXB","efflux (multi)",0,,"Rest of world","2020-2024",102,79,77.5
+"OXA-48-LIKE","carbapenem",1,"D","Rest of world","2020-2024",102,3,2.9
+"OXA-OTHER","penicillin/BLI",0,"D","Rest of world","2020-2024",102,10,9.8
+"PARC",,0,,"Rest of world","2020-2024",102,81,79.4
+"PARE",,0,,"Rest of world","2020-2024",102,49,48
+"PATA",,0,,"Rest of world","2020-2024",102,49,48
+"PHOP",,0,,"Rest of world","2020-2024",102,49,48
+"PHOQ",,0,,"Rest of world","2020-2024",102,2,2
+"PMRE",,0,,"Rest of world","2020-2024",102,1,1
+"PMRF",,0,,"Rest of world","2020-2024",102,49,48
+"QACE",,0,,"Rest of world","2020-2024",102,3,2.9
+"QACH",,0,,"Rest of world","2020-2024",102,1,1
+"QNR","fluoroquinolone",0,,"Rest of world","2020-2024",102,19,18.6
+"RAMA",,0,,"Rest of world","2020-2024",102,48,47.1
+"RAMR",,0,,"Rest of world","2020-2024",102,48,47.1
+"RMT","aminoglycoside",0,,"Rest of world","2020-2024",102,30,29.4
+"ROBA",,0,,"Rest of world","2020-2024",102,49,48
+"ROSA",,0,,"Rest of world","2020-2024",102,3,2.9
+"ROSB",,0,,"Rest of world","2020-2024",102,1,1
+"RPOB",,0,,"Rest of world","2020-2024",102,49,48
+"RSED",,0,,"Rest of world","2020-2024",102,60,58.8
+"SDIA",,0,,"Rest of world","2020-2024",102,2,2
+"SHV","penicillin/BLI",0,"A","Rest of world","2020-2024",102,48,47.1
+"SOXR",,0,,"Rest of world","2020-2024",102,50,49
+"SOXS",,0,,"Rest of world","2020-2024",102,49,48
+"SUL","folate pathway inhibitor",0,,"Rest of world","2020-2024",102,69,67.6
+"TEM","penicillin/BLI",0,"A","Rest of world","2020-2024",102,19,18.6
+"TET","tetracycline",0,,"Rest of world","2020-2024",102,32,31.4
+"TOLC",,0,,"Rest of world","2020-2024",102,3,2.9
+"TUF",,0,,"Rest of world","2020-2024",102,27,26.5
+"UHPT",,0,,"Rest of world","2020-2024",102,101,99
+"VEB-3",,0,,"Rest of world","2020-2024",102,1,1
+"VGAC",,0,,"Rest of world","2020-2024",102,33,32.4
+"YIFL",,0,,"Rest of world","2020-2024",102,3,2.9
+"YOJI",,0,,"Rest of world","2020-2024",102,49,48
+"",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"1",,0,,"Southeast Asia","2010-2014",89,7,7.9
+"2",,0,,"Southeast Asia","2010-2014",89,6,6.7
+"3",,0,,"Southeast Asia","2010-2014",89,6,6.7
+"4",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"5",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"A",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"AAC","aminoglycoside",0,,"Southeast Asia","2010-2014",89,33,37.1
+"ACRA",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"ACRA_1",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"ACRA_2",,0,,"Southeast Asia","2010-2014",89,5,5.6
+"ACRB",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"ACRB_1",,0,,"Southeast Asia","2010-2014",89,4,4.5
+"ACRB_2",,0,,"Southeast Asia","2010-2014",89,8,9
+"ACRB_3",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"ACRB_4",,0,,"Southeast Asia","2010-2014",89,4,4.5
+"ACRD",,0,,"Southeast Asia","2010-2014",89,29,32.6
+"ACRR",,0,,"Southeast Asia","2010-2014",89,58,65.2
+"ACRR_1",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"ACRR_2",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"ALAS",,0,,"Southeast Asia","2010-2014",89,64,71.9
+"AMPC",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"ANT","aminoglycoside",0,,"Southeast Asia","2010-2014",89,33,37.1
+"APH","aminoglycoside",0,,"Southeast Asia","2010-2014",89,18,20.2
+"ARNA",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"ARNC",,0,,"Southeast Asia","2010-2014",89,30,33.7
+"ARNT",,0,,"Southeast Asia","2010-2014",89,36,40.4
+"ARR-2",,0,,"Southeast Asia","2010-2014",89,8,9
+"ARR-3",,0,,"Southeast Asia","2010-2014",89,11,12.4
+"A_1",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"A_2",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"BACA",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"BAER",,0,,"Southeast Asia","2010-2014",89,64,71.9
+"BAES",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"BEPD",,0,,"Southeast Asia","2010-2014",89,8,9
+"BEPE",,0,,"Southeast Asia","2010-2014",89,2,2.2
+"BEPE_2",,0,,"Southeast Asia","2010-2014",89,6,6.7
+"BEPF",,0,,"Southeast Asia","2010-2014",89,8,9
+"BLE",,0,,"Southeast Asia","2010-2014",89,6,6.7
+"BM3R1",,0,,"Southeast Asia","2010-2014",89,8,9
+"CAT","phenicol",0,,"Southeast Asia","2010-2014",89,13,14.6
+"CCRB",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"CIRA_1",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"CIRA_2",,0,,"Southeast Asia","2010-2014",89,2,2.2
+"CITA",,0,,"Southeast Asia","2010-2014",89,2,2.2
+"CITA_1",,0,,"Southeast Asia","2010-2014",89,4,4.5
+"CMLA2",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"CMY","cephalosporin",0,"C","Southeast Asia","2010-2014",89,1,1.1
+"CPXA",,0,,"Southeast Asia","2010-2014",89,70,78.7
+"CPXR",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"CRP",,0,,"Southeast Asia","2010-2014",89,64,71.9
+"CSRA",,0,,"Southeast Asia","2010-2014",89,44,49.4
+"CTX-M","cephalosporin",0,"A","Southeast Asia","2010-2014",89,29,32.6
+"CYSB",,0,,"Southeast Asia","2010-2014",89,70,78.7
+"DDLA",,0,,"Southeast Asia","2010-2014",89,29,32.6
+"DDL_2",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"DFR","folate pathway inhibitor",0,,"Southeast Asia","2010-2014",89,26,29.2
+"DHA","cephalosporin",0,"C","Southeast Asia","2010-2014",89,5,5.6
+"DHFRI",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"EBR",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"EMRA",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"EMRB",,0,,"Southeast Asia","2010-2014",89,82,92.1
+"EMRB_2",,0,,"Southeast Asia","2010-2014",89,5,5.6
+"EMRB_3",,0,,"Southeast Asia","2010-2014",89,2,2.2
+"EMRD",,0,,"Southeast Asia","2010-2014",89,70,78.7
+"EMRR",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"EPTB",,0,,"Southeast Asia","2010-2014",89,32,36
+"ERE(A)",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"EREA2",,0,,"Southeast Asia","2010-2014",89,2,2.2
+"ERM",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"ERM(42)",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"ERM(B)",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"ERMB",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"EVGA",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"FLOR",,0,,"Southeast Asia","2010-2014",89,10,11.2
+"FOLP",,0,,"Southeast Asia","2010-2014",89,68,76.4
+"FOLP_1",,0,,"Southeast Asia","2010-2014",89,6,6.7
+"FOLP_2",,0,,"Southeast Asia","2010-2014",89,6,6.7
+"FOSA","fosfomycin",0,,"Southeast Asia","2010-2014",89,63,70.8
+"FTSI",,0,,"Southeast Asia","2010-2014",89,4,4.5
+"FTSI_4",,0,,"Southeast Asia","2010-2014",89,8,9
+"FYUA",,0,,"Southeast Asia","2010-2014",89,40,44.9
+"GLPT",,0,,"Southeast Asia","2010-2014",89,68,76.4
+"GLPT_1",,0,,"Southeast Asia","2010-2014",89,2,2.2
+"GLPT_2",,0,,"Southeast Asia","2010-2014",89,2,2.2
+"GLPT_3",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"GYRA",,0,,"Southeast Asia","2010-2014",89,64,71.9
+"GYRB",,0,,"Southeast Asia","2010-2014",89,76,85.4
+"H-NS",,0,,"Southeast Asia","2010-2014",89,55,61.8
+"HNS",,0,,"Southeast Asia","2010-2014",89,7,7.9
+"HNS_1",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"KDEA",,0,,"Southeast Asia","2010-2014",89,24,27
+"KDPE",,0,,"Southeast Asia","2010-2014",89,64,71.9
+"KPC","carbapenem",1,"A","Southeast Asia","2010-2014",89,19,21.3
+"KPNE",,0,,"Southeast Asia","2010-2014",89,24,27
+"KPNF",,0,,"Southeast Asia","2010-2014",89,24,27
+"LEUO",,0,,"Southeast Asia","2010-2014",89,62,69.7
+"LEUO_3",,0,,"Southeast Asia","2010-2014",89,8,9
+"LING",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"LNU(F)",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"LPTD",,0,,"Southeast Asia","2010-2014",89,38,42.7
+"MARA",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"MARA_1",,0,,"Southeast Asia","2010-2014",89,4,4.5
+"MARA_2",,0,,"Southeast Asia","2010-2014",89,4,4.5
+"MARR",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"MARR_1",,0,,"Southeast Asia","2010-2014",89,7,7.9
+"MARR_2",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"MCR-1",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"MCR-3",,0,,"Southeast Asia","2010-2014",89,2,2.2
+"MCR-8",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"MDFA",,0,,"Southeast Asia","2010-2014",89,64,71.9
+"MDTA",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"MDTB",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"MDTC",,0,,"Southeast Asia","2010-2014",89,55,61.8
+"MDTC_1",,0,,"Southeast Asia","2010-2014",89,8,9
+"MDTC_2",,0,,"Southeast Asia","2010-2014",89,8,9
+"MDTD",,0,,"Southeast Asia","2010-2014",89,64,71.9
+"MDTF",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"MDTG",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"MDTH",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"MDTI",,0,,"Southeast Asia","2010-2014",89,9,10.1
+"MDTJ",,0,,"Southeast Asia","2010-2014",89,9,10.1
+"MDTK",,0,,"Southeast Asia","2010-2014",89,55,61.8
+"MDTK_1",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"MDTK_2",,0,,"Southeast Asia","2010-2014",89,5,5.6
+"MDTM",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"MDTP_1",,0,,"Southeast Asia","2010-2014",89,6,6.7
+"MDTP_2",,0,,"Southeast Asia","2010-2014",89,2,2.2
+"MDTQ",,0,,"Southeast Asia","2010-2014",89,29,32.6
+"MEF(B)",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"MEFB",,0,,"Southeast Asia","2010-2014",89,4,4.5
+"MFD",,0,,"Southeast Asia","2010-2014",89,64,71.9
+"MPH(A)",,0,,"Southeast Asia","2010-2014",89,17,19.1
+"MPH(E)",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"MPHA",,0,,"Southeast Asia","2010-2014",89,36,40.4
+"MPRA",,0,,"Southeast Asia","2010-2014",89,28,31.5
+"MRX",,0,,"Southeast Asia","2010-2014",89,37,41.6
+"MSBA",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"MSBA_1",,0,,"Southeast Asia","2010-2014",89,2,2.2
+"MSBA_2",,0,,"Southeast Asia","2010-2014",89,6,6.7
+"MSRE",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"MURA",,0,,"Southeast Asia","2010-2014",89,70,78.7
+"NDM","carbapenem",1,"B","Southeast Asia","2010-2014",89,8,9
+"NEO",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"NFSA",,0,,"Southeast Asia","2010-2014",89,63,70.8
+"NFSA_2",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"OMP36",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"OMPA",,0,,"Southeast Asia","2010-2014",89,32,36
+"OMPC",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"OMPC_1",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"OMPC_2",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"OMPF",,0,,"Southeast Asia","2010-2014",89,7,7.9
+"OMPK35","porin (multi)",0,,"Southeast Asia","2010-2014",89,56,62.9
+"OMPK36","porin (multi)",0,,"Southeast Asia","2010-2014",89,44,49.4
+"OMPK37",,0,,"Southeast Asia","2010-2014",89,23,25.8
+"OMPN_1",,0,,"Southeast Asia","2010-2014",89,4,4.5
+"OMPN_2",,0,,"Southeast Asia","2010-2014",89,4,4.5
+"OMPS2",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"OQXA","efflux (multi)",0,,"Southeast Asia","2010-2014",89,55,61.8
+"OQXB","efflux (multi)",0,,"Southeast Asia","2010-2014",89,55,61.8
+"OXA-48-LIKE","carbapenem",1,"D","Southeast Asia","2010-2014",89,5,5.6
+"OXA-OTHER","penicillin/BLI",0,"D","Southeast Asia","2010-2014",89,12,13.5
+"PARC",,0,,"Southeast Asia","2010-2014",89,70,78.7
+"PARE",,0,,"Southeast Asia","2010-2014",89,70,78.7
+"PATA",,0,,"Southeast Asia","2010-2014",89,64,71.9
+"PHOP",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"PHOP_1",,0,,"Southeast Asia","2010-2014",89,2,2.2
+"PHOP_2",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"PHOP_3",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"PIPB2",,0,,"Southeast Asia","2010-2014",89,7,7.9
+"PMRE",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"PMRF",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"QAC",,0,,"Southeast Asia","2010-2014",89,4,4.5
+"QACH",,0,,"Southeast Asia","2010-2014",89,5,5.6
+"QNR","fluoroquinolone",0,,"Southeast Asia","2010-2014",89,32,36
+"RAMA",,0,,"Southeast Asia","2010-2014",89,55,61.8
+"RAMR",,0,,"Southeast Asia","2010-2014",89,55,61.8
+"RMT","aminoglycoside",0,,"Southeast Asia","2010-2014",89,9,10.1
+"ROBA",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"ROB_2",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"ROB_4",,0,,"Southeast Asia","2010-2014",89,7,7.9
+"ROSA",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"RPOB",,0,,"Southeast Asia","2010-2014",89,76,85.4
+"RSED",,0,,"Southeast Asia","2010-2014",89,29,32.6
+"SAT-1",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"SAT2",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"SHV","penicillin/BLI",0,"A","Southeast Asia","2010-2014",89,56,62.9
+"SOXR",,0,,"Southeast Asia","2010-2014",89,64,71.9
+"SOXS",,0,,"Southeast Asia","2010-2014",89,56,62.9
+"SOXS_1",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"SOXS_2",,0,,"Southeast Asia","2010-2014",89,4,4.5
+"SOXS_3",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"SOXS_4",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"SOXS_5",,0,,"Southeast Asia","2010-2014",89,4,4.5
+"SOXS_6",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"STR",,0,,"Southeast Asia","2010-2014",89,5,5.6
+"SUL","folate pathway inhibitor",0,,"Southeast Asia","2010-2014",89,32,36
+"TEM","penicillin/BLI",0,"A","Southeast Asia","2010-2014",89,42,47.2
+"TET","tetracycline",0,,"Southeast Asia","2010-2014",89,36,40.4
+"TUF",,0,,"Southeast Asia","2010-2014",89,11,12.4
+"TUF1",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"TUF1_1",,0,,"Southeast Asia","2010-2014",89,7,7.9
+"TUF1_2",,0,,"Southeast Asia","2010-2014",89,7,7.9
+"UHPT",,0,,"Southeast Asia","2010-2014",89,69,77.5
+"UHPT_1",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"UHPT_2",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"UPPP",,0,,"Southeast Asia","2010-2014",89,8,9
+"VAGC",,0,,"Southeast Asia","2010-2014",89,7,7.9
+"VEB-1",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"VEB-3",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"VGAC",,0,,"Southeast Asia","2010-2014",89,46,51.7
+"YCEL",,0,,"Southeast Asia","2010-2014",89,8,9
+"YGJG",,0,,"Southeast Asia","2010-2014",89,6,6.7
+"YIBH_3",,0,,"Southeast Asia","2010-2014",89,2,2.2
+"YIBH_4",,0,,"Southeast Asia","2010-2014",89,2,2.2
+"YIBH_5",,0,,"Southeast Asia","2010-2014",89,3,3.4
+"YIBH_7",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"YMFD",,0,,"Southeast Asia","2010-2014",89,8,9
+"YOJI",,0,,"Southeast Asia","2010-2014",89,64,71.9
+"YOKD",,0,,"Southeast Asia","2010-2014",89,5,5.6
+"YOKD_1",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"YOKD_2",,0,,"Southeast Asia","2010-2014",89,1,1.1
+"YUSO",,0,,"Southeast Asia","2010-2014",89,8,9
+"YYCF",,0,,"Southeast Asia","2010-2014",89,8,9
+"",,0,,"Southeast Asia","2015-2019",679,36,5.3
+"1",,0,,"Southeast Asia","2015-2019",679,220,32.4
+"2",,0,,"Southeast Asia","2015-2019",679,220,32.4
+"3",,0,,"Southeast Asia","2015-2019",679,149,21.9
+"4",,0,,"Southeast Asia","2015-2019",679,87,12.8
+"5",,0,,"Southeast Asia","2015-2019",679,23,3.4
+"6",,0,,"Southeast Asia","2015-2019",679,12,1.8
+"7",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"AAC","aminoglycoside",0,,"Southeast Asia","2015-2019",679,446,65.7
+"ABEM",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ABES",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ACNR",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"ACRA",,0,,"Southeast Asia","2015-2019",679,539,79.4
+"ACRA_1",,0,,"Southeast Asia","2015-2019",679,156,23
+"ACRA_2",,0,,"Southeast Asia","2015-2019",679,76,11.2
+"ACRA_3",,0,,"Southeast Asia","2015-2019",679,7,1
+"ACRA_4",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"ACRA_6",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"ACRB",,0,,"Southeast Asia","2015-2019",679,540,79.5
+"ACRB_1",,0,,"Southeast Asia","2015-2019",679,144,21.2
+"ACRB_2",,0,,"Southeast Asia","2015-2019",679,168,24.7
+"ACRB_3",,0,,"Southeast Asia","2015-2019",679,186,27.4
+"ACRB_4",,0,,"Southeast Asia","2015-2019",679,97,14.3
+"ACRB_5",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"ACRB_6",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"ACRB_9",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"ACRD",,0,,"Southeast Asia","2015-2019",679,276,40.6
+"ACRE",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"ACRF",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ACRR",,0,,"Southeast Asia","2015-2019",679,542,79.8
+"ACRR_1",,0,,"Southeast Asia","2015-2019",679,46,6.8
+"ACRR_2",,0,,"Southeast Asia","2015-2019",679,18,2.7
+"ACRS",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"ACT",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"ADC-2",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ADEA",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ADEB",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ADEF",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ADEG",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ADEH",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ADEI",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ADEJ",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ADEK",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ADEN",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ADER",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ADES",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ADIY",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"ALAS",,0,,"Southeast Asia","2015-2019",679,600,88.4
+"AMPC",,0,,"Southeast Asia","2015-2019",679,22,3.2
+"AMPC_1",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"AMPC_2",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"AMRA",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"ANT","aminoglycoside",0,,"Southeast Asia","2015-2019",679,400,58.9
+"APH","aminoglycoside",0,,"Southeast Asia","2015-2019",679,187,27.5
+"ARNA",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"ARNC",,0,,"Southeast Asia","2015-2019",679,505,74.4
+"ARNC_1",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"ARNC_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"ARNT",,0,,"Southeast Asia","2015-2019",679,504,74.2
+"ARNT_1",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"ARNT_2",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ARNT_3",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"ARR",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"ARR-2",,0,,"Southeast Asia","2015-2019",679,41,6
+"ARR-3",,0,,"Southeast Asia","2015-2019",679,77,11.3
+"BACA",,0,,"Southeast Asia","2015-2019",679,531,78.2
+"BAER",,0,,"Southeast Asia","2015-2019",679,599,88.2
+"BAER_1",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"BAER_2",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"BAES",,0,,"Southeast Asia","2015-2019",679,13,1.9
+"BAES_1",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"BAES_2",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"BAES_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"BAES_4",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"BASR",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"BCR_2",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"BCR_3",,0,,"Southeast Asia","2015-2019",679,19,2.8
+"BCR_4",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"BEPD",,0,,"Southeast Asia","2015-2019",679,67,9.9
+"BEPD_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"BEPE",,0,,"Southeast Asia","2015-2019",679,38,5.6
+"BEPE_1",,0,,"Southeast Asia","2015-2019",679,59,8.7
+"BEPE_2",,0,,"Southeast Asia","2015-2019",679,153,22.5
+"BEPE_3",,0,,"Southeast Asia","2015-2019",679,14,2.1
+"BEPF",,0,,"Southeast Asia","2015-2019",679,237,34.9
+"BEPF_1",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"BEPF_2",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"BEPR",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"BLE",,0,,"Southeast Asia","2015-2019",679,186,27.4
+"BM3R1",,0,,"Southeast Asia","2015-2019",679,80,11.8
+"CARB-16",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"CAT","phenicol",0,,"Southeast Asia","2015-2019",679,157,23.1
+"CCRB",,0,,"Southeast Asia","2015-2019",679,25,3.7
+"CIRA_1",,0,,"Southeast Asia","2015-2019",679,15,2.2
+"CIRA_2",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"CIRA_3",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"CITA",,0,,"Southeast Asia","2015-2019",679,64,9.4
+"CITA_1",,0,,"Southeast Asia","2015-2019",679,43,6.3
+"CITA_2",,0,,"Southeast Asia","2015-2019",679,11,1.6
+"CMLA",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"CMLA1",,0,,"Southeast Asia","2015-2019",679,15,2.2
+"CMLA2",,0,,"Southeast Asia","2015-2019",679,30,4.4
+"CMLA2_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"CMLA2_2",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"CMY","cephalosporin",0,"C","Southeast Asia","2015-2019",679,12,1.8
+"CPXA",,0,,"Southeast Asia","2015-2019",679,598,88.1
+"CPXA_2",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"CPXR",,0,,"Southeast Asia","2015-2019",679,530,78.1
+"CRCB",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"CRP",,0,,"Southeast Asia","2015-2019",679,602,88.7
+"CRP_1",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"CRP_2",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"CSRA",,0,,"Southeast Asia","2015-2019",679,586,86.3
+"CSRA_1",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"CSRA_2",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"CSRA_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"CTX-M","cephalosporin",0,"A","Southeast Asia","2015-2019",679,393,57.9
+"CUSR",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"CYSB",,0,,"Southeast Asia","2015-2019",679,597,87.9
+"DDLA",,0,,"Southeast Asia","2015-2019",679,503,74.1
+"DDLA_1",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"DDLA_2",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"DFR","folate pathway inhibitor",0,,"Southeast Asia","2015-2019",679,344,50.7
+"DHA","cephalosporin",0,"C","Southeast Asia","2015-2019",679,16,2.4
+"DHFRI",,0,,"Southeast Asia","2015-2019",679,50,7.4
+"DHFRI_1",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"DHFRI_2",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"DMLR_11",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"DMLR_14",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"DMLR_15",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"DMLR_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"DMLR_25",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"EMRA",,0,,"Southeast Asia","2015-2019",679,532,78.4
+"EMRB",,0,,"Southeast Asia","2015-2019",679,611,90
+"EMRB_1",,0,,"Southeast Asia","2015-2019",679,55,8.1
+"EMRB_2",,0,,"Southeast Asia","2015-2019",679,122,18
+"EMRB_3",,0,,"Southeast Asia","2015-2019",679,19,2.8
+"EMRB_4",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"EMRB_5",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"EMRB_7",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"EMRD",,0,,"Southeast Asia","2015-2019",679,599,88.2
+"EMRE",,0,,"Southeast Asia","2015-2019",679,69,10.2
+"EMRE_1",,0,,"Southeast Asia","2015-2019",679,19,2.8
+"EMRE_2",,0,,"Southeast Asia","2015-2019",679,37,5.4
+"EMRE_3",,0,,"Southeast Asia","2015-2019",679,9,1.3
+"EMRE_4",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"EMRE_5",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"EMRE_6",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"EMRK",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"EMRR",,0,,"Southeast Asia","2015-2019",679,528,77.8
+"EMRY",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"ENVR_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"EPTA_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"EPTA_2",,0,,"Southeast Asia","2015-2019",679,7,1
+"EPTA_4",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"EPTB",,0,,"Southeast Asia","2015-2019",679,506,74.5
+"EPTB_1",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"EPTB_2",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"ERE(A)",,0,,"Southeast Asia","2015-2019",679,11,1.6
+"EREA",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"EREA2",,0,,"Southeast Asia","2015-2019",679,17,2.5
+"ERM",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"ERM(42)",,0,,"Southeast Asia","2015-2019",679,16,2.4
+"ERM(B)",,0,,"Southeast Asia","2015-2019",679,19,2.8
+"ERMA1",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"ERMB",,0,,"Southeast Asia","2015-2019",679,24,3.5
+"ESTX",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"EVGA",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"EVGA_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"EVGS",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"EVGS_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"FLOR",,0,,"Southeast Asia","2015-2019",679,40,5.9
+"FOLA_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"FOLP",,0,,"Southeast Asia","2015-2019",679,558,82.2
+"FOLP1",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"FOLP_1",,0,,"Southeast Asia","2015-2019",679,52,7.7
+"FOLP_2",,0,,"Southeast Asia","2015-2019",679,149,21.9
+"FOLP_3",,0,,"Southeast Asia","2015-2019",679,49,7.2
+"FOLP_4",,0,,"Southeast Asia","2015-2019",679,8,1.2
+"FOLP_5",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"FOSA","fosfomycin",0,,"Southeast Asia","2015-2019",679,602,88.7
+"FOSX",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"FTSI",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"FTSI_1",,0,,"Southeast Asia","2015-2019",679,9,1.3
+"FTSI_2",,0,,"Southeast Asia","2015-2019",679,32,4.7
+"FTSI_3",,0,,"Southeast Asia","2015-2019",679,72,10.6
+"FTSI_4",,0,,"Southeast Asia","2015-2019",679,136,20
+"FTSI_5",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"FTSI_8",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"FYUA",,0,,"Southeast Asia","2015-2019",679,361,53.2
+"GADE",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"GADW",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"GADX",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"GLPT",,0,,"Southeast Asia","2015-2019",679,592,87.2
+"GLPT_1",,0,,"Southeast Asia","2015-2019",679,21,3.1
+"GLPT_2",,0,,"Southeast Asia","2015-2019",679,29,4.3
+"GLPT_3",,0,,"Southeast Asia","2015-2019",679,18,2.7
+"GLPT_4",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"GYRA",,0,,"Southeast Asia","2015-2019",679,604,89
+"GYRA_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"GYRA_2",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"GYRB",,0,,"Southeast Asia","2015-2019",679,667,98.2
+"GYRB_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"GYRB_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"H-NS",,0,,"Southeast Asia","2015-2019",679,517,76.1
+"HNS",,0,,"Southeast Asia","2015-2019",679,57,8.4
+"HNS_1",,0,,"Southeast Asia","2015-2019",679,11,1.6
+"HNS_2",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"HPH",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"IMP","carbapenem",1,"B","Southeast Asia","2015-2019",679,2,0.3
+"KDEA",,0,,"Southeast Asia","2015-2019",679,266,39.2
+"KDPE",,0,,"Southeast Asia","2015-2019",679,596,87.8
+"KDPE_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"KPC","carbapenem",1,"A","Southeast Asia","2015-2019",679,35,5.2
+"KPNE",,0,,"Southeast Asia","2015-2019",679,266,39.2
+"KPNF",,0,,"Southeast Asia","2015-2019",679,266,39.2
+"LDHA",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"LEN-2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"LEUO",,0,,"Southeast Asia","2015-2019",679,534,78.6
+"LEUO_1",,0,,"Southeast Asia","2015-2019",679,18,2.7
+"LEUO_2",,0,,"Southeast Asia","2015-2019",679,89,13.1
+"LEUO_3",,0,,"Southeast Asia","2015-2019",679,137,20.2
+"LEUO_4",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"LING",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"LNU(F)",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"LNUF",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"LPTD",,0,,"Southeast Asia","2015-2019",679,507,74.7
+"LPTD_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"LPTD_2",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"LPTD_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"LPXA",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"LPXC",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"MARA",,0,,"Southeast Asia","2015-2019",679,535,78.8
+"MARA_1",,0,,"Southeast Asia","2015-2019",679,132,19.4
+"MARA_2",,0,,"Southeast Asia","2015-2019",679,90,13.3
+"MARA_3",,0,,"Southeast Asia","2015-2019",679,33,4.9
+"MARA_4",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"MARA_5",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MARR",,0,,"Southeast Asia","2015-2019",679,534,78.6
+"MARR_1",,0,,"Southeast Asia","2015-2019",679,142,20.9
+"MARR_2",,0,,"Southeast Asia","2015-2019",679,95,14
+"MARR_3",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"MARR_4",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MBTH",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MCR-1",,0,,"Southeast Asia","2015-2019",679,37,5.4
+"MDFA",,0,,"Southeast Asia","2015-2019",679,597,87.9
+"MDFA_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MDFA_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MDFA_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MDTA",,0,,"Southeast Asia","2015-2019",679,530,78.1
+"MDTB",,0,,"Southeast Asia","2015-2019",679,531,78.2
+"MDTC",,0,,"Southeast Asia","2015-2019",679,523,77
+"MDTC_1",,0,,"Southeast Asia","2015-2019",679,244,35.9
+"MDTC_2",,0,,"Southeast Asia","2015-2019",679,245,36.1
+"MDTC_3",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"MDTC_4",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"MDTD",,0,,"Southeast Asia","2015-2019",679,595,87.6
+"MDTD_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MDTE",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"MDTE_1",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"MDTE_2",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"MDTE_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MDTF",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MDTG",,0,,"Southeast Asia","2015-2019",679,529,77.9
+"MDTH",,0,,"Southeast Asia","2015-2019",679,531,78.2
+"MDTI",,0,,"Southeast Asia","2015-2019",679,243,35.8
+"MDTI_1",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"MDTI_2",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"MDTJ",,0,,"Southeast Asia","2015-2019",679,242,35.6
+"MDTJ_1",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"MDTJ_2",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"MDTK",,0,,"Southeast Asia","2015-2019",679,528,77.8
+"MDTK_1",,0,,"Southeast Asia","2015-2019",679,28,4.1
+"MDTK_2",,0,,"Southeast Asia","2015-2019",679,35,5.2
+"MDTL",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MDTM",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"MDTM_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MDTM_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MDTN",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MDTO",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MDTP",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"MDTP_1",,0,,"Southeast Asia","2015-2019",679,129,19
+"MDTP_2",,0,,"Southeast Asia","2015-2019",679,114,16.8
+"MDTP_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MDTQ",,0,,"Southeast Asia","2015-2019",679,269,39.6
+"MEF(B)",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"MEFB",,0,,"Southeast Asia","2015-2019",679,11,1.6
+"MEXA",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"MEXA_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXA_2",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"MEXA_4",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXA_5",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXB",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"MEXB_1",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"MEXB_2",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"MEXC",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXD",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXE",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXF",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXG",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXH",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXI",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXJ",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"MEXK",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXL",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"MEXM",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXN",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXP",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXQ",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"MEXR",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXS",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXT",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"MEXV",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXW",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXY",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MEXZ",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MFD",,0,,"Southeast Asia","2015-2019",679,598,88.1
+"MFPSA",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"MFPSA_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MFPSA_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MGRB","polymyxin",0,,"Southeast Asia","2015-2019",679,2,0.3
+"MIR",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"MPH(A)",,0,,"Southeast Asia","2015-2019",679,78,11.5
+"MPH(E)",,0,,"Southeast Asia","2015-2019",679,8,1.2
+"MPHA",,0,,"Southeast Asia","2015-2019",679,173,25.5
+"MPRA",,0,,"Southeast Asia","2015-2019",679,266,39.2
+"MRX",,0,,"Southeast Asia","2015-2019",679,170,25
+"MSBA",,0,,"Southeast Asia","2015-2019",679,538,79.2
+"MSBA_1",,0,,"Southeast Asia","2015-2019",679,93,13.7
+"MSBA_2",,0,,"Southeast Asia","2015-2019",679,131,19.3
+"MSBA_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MSBA_4",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MSR(E)",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"MSRE",,0,,"Southeast Asia","2015-2019",679,23,3.4
+"MURA",,0,,"Southeast Asia","2015-2019",679,665,97.9
+"NALC",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"NALD",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"NDM","carbapenem",1,"B","Southeast Asia","2015-2019",679,200,29.5
+"NEO",,0,,"Southeast Asia","2015-2019",679,43,6.3
+"NFSA",,0,,"Southeast Asia","2015-2019",679,585,86.2
+"NFSA_1",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"NFSA_2",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"NFXB",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"NODD2_5",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"NORM",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"NORM_1",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"NORM_2",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"OKP-B-1",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"OKP-B-13",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"OKP-B-17",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"OKP-B-2",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"OKP-B-5",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"OKP-B-8",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"OMP36",,0,,"Southeast Asia","2015-2019",679,11,1.6
+"OMPA",,0,,"Southeast Asia","2015-2019",679,505,74.4
+"OMPA_1",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"OMPA_2",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"OMPC",,0,,"Southeast Asia","2015-2019",679,49,7.2
+"OMPC_1",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"OMPC_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"OMPF",,0,,"Southeast Asia","2015-2019",679,57,8.4
+"OMPF_1",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"OMPK35","porin (multi)",0,,"Southeast Asia","2015-2019",679,516,76
+"OMPK36","porin (multi)",0,,"Southeast Asia","2015-2019",679,434,63.9
+"OMPK37",,0,,"Southeast Asia","2015-2019",679,266,39.2
+"OMPN",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"OMPN_1",,0,,"Southeast Asia","2015-2019",679,85,12.5
+"OMPN_2",,0,,"Southeast Asia","2015-2019",679,156,23
+"OMPN_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"OMPS2",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"OPMD",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"OPME",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"OPMH",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"OPRD",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"OPRJ",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"OPRM",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"OPRM_1",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"OPRM_2",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"OPRM_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"OPRN",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"OQXA","efflux (multi)",0,,"Southeast Asia","2015-2019",679,528,77.8
+"OQXB","efflux (multi)",0,,"Southeast Asia","2015-2019",679,529,77.9
+"OXA-48-LIKE","carbapenem",1,"D","Southeast Asia","2015-2019",679,285,42
+"OXA-OTHER","penicillin/BLI",0,"D","Southeast Asia","2015-2019",679,262,38.6
+"P",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"PAPD_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"PAPD_4",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"PARC",,0,,"Southeast Asia","2015-2019",679,671,98.8
+"PARC_1",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"PARC_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"PARC_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"PARE",,0,,"Southeast Asia","2015-2019",679,666,98.1
+"PATA",,0,,"Southeast Asia","2015-2019",679,597,87.9
+"PDC-3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"PEPIP",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"PER1",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"PHOP",,0,,"Southeast Asia","2015-2019",679,530,78.1
+"PHOP_1",,0,,"Southeast Asia","2015-2019",679,23,3.4
+"PHOP_2",,0,,"Southeast Asia","2015-2019",679,19,2.8
+"PHOP_3",,0,,"Southeast Asia","2015-2019",679,24,3.5
+"PHOP_4",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"PIPB2",,0,,"Southeast Asia","2015-2019",679,114,16.8
+"PIPB2_1",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"PIPB2_2",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"PIPB2_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"PMRA",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"PMRB",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"PMRC",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"PMRE",,0,,"Southeast Asia","2015-2019",679,7,1
+"PMRF",,0,,"Southeast Asia","2015-2019",679,530,78.1
+"PROP_1",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"PROP_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"PROP_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"PROX",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"QAC",,0,,"Southeast Asia","2015-2019",679,10,1.5
+"QACA",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"QACE",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"QACH",,0,,"Southeast Asia","2015-2019",679,16,2.4
+"QEPA",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"QNR","fluoroquinolone",0,,"Southeast Asia","2015-2019",679,249,36.7
+"QSEC_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"RAMA",,0,,"Southeast Asia","2015-2019",679,524,77.2
+"RAMR",,0,,"Southeast Asia","2015-2019",679,520,76.6
+"RHMT_1",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"RHMT_2",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"RHMT_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"RHMT_5",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"RMT","aminoglycoside",0,,"Southeast Asia","2015-2019",679,48,7.1
+"ROBA",,0,,"Southeast Asia","2015-2019",679,530,78.1
+"ROB_1",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"ROB_2",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ROB_3",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"ROB_4",,0,,"Southeast Asia","2015-2019",679,50,7.4
+"ROSA",,0,,"Southeast Asia","2015-2019",679,7,1
+"ROSB",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"RPOB",,0,,"Southeast Asia","2015-2019",679,666,98.1
+"RSED",,0,,"Southeast Asia","2015-2019",679,258,38
+"RSTB",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"RUSA",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"SAT-1",,0,,"Southeast Asia","2015-2019",679,17,2.5
+"SAT2",,0,,"Southeast Asia","2015-2019",679,9,1.3
+"SHV","penicillin/BLI",0,"A","Southeast Asia","2015-2019",679,519,76.4
+"SILC",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"SILC_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"SILC_2",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"SMVA",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"SMVA_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"SOXR",,0,,"Southeast Asia","2015-2019",679,595,87.6
+"SOXS",,0,,"Southeast Asia","2015-2019",679,528,77.8
+"SOXS_1",,0,,"Southeast Asia","2015-2019",679,12,1.8
+"SOXS_2",,0,,"Southeast Asia","2015-2019",679,24,3.5
+"SOXS_3",,0,,"Southeast Asia","2015-2019",679,31,4.6
+"SOXS_4",,0,,"Southeast Asia","2015-2019",679,32,4.7
+"SOXS_5",,0,,"Southeast Asia","2015-2019",679,23,3.4
+"SOXS_6",,0,,"Southeast Asia","2015-2019",679,12,1.8
+"SOXS_7",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"SOXS_8",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"SRRA",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"STR",,0,,"Southeast Asia","2015-2019",679,82,12.1
+"SUL","folate pathway inhibitor",0,,"Southeast Asia","2015-2019",679,404,59.5
+"SWRC_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"SWRC_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"TEM","penicillin/BLI",0,"A","Southeast Asia","2015-2019",679,365,53.8
+"TET","tetracycline",0,,"Southeast Asia","2015-2019",679,415,61.1
+"TOLC",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"TOLC_1",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"TRIA",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"TRIB",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"TRIC",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"TTGB",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"TTGC",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"TUF",,0,,"Southeast Asia","2015-2019",679,79,11.6
+"TUF1",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"TUF1_1",,0,,"Southeast Asia","2015-2019",679,241,35.5
+"TUF1_2",,0,,"Southeast Asia","2015-2019",679,241,35.5
+"TUF1_3",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"TUF1_4",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"TUFA",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"TUFA_1",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"TUFA_2",,0,,"Southeast Asia","2015-2019",679,4,0.6
+"UGD_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"UHPT",,0,,"Southeast Asia","2015-2019",679,600,88.4
+"UHPT_1",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"UHPT_2",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"UPPP",,0,,"Southeast Asia","2015-2019",679,69,10.2
+"UPPP_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"UPPP_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"VAGC",,0,,"Southeast Asia","2015-2019",679,32,4.7
+"VAGC_1",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"VAGC_2",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"VAGC_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"VEB-1",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"VGAC",,0,,"Southeast Asia","2015-2019",679,397,58.5
+"VIM","carbapenem",1,"B","Southeast Asia","2015-2019",679,1,0.1
+"YAJC",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"YCEL",,0,,"Southeast Asia","2015-2019",679,67,9.9
+"YCEL_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"YDHC_2",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"YGJG",,0,,"Southeast Asia","2015-2019",679,67,9.9
+"YHES_1",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"YHES_3",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"YHES_4",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"YHES_5",,0,,"Southeast Asia","2015-2019",679,3,0.4
+"YIAV_4",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"YIBH_1",,0,,"Southeast Asia","2015-2019",679,19,2.8
+"YIBH_2",,0,,"Southeast Asia","2015-2019",679,41,6
+"YIBH_3",,0,,"Southeast Asia","2015-2019",679,75,11
+"YIBH_4",,0,,"Southeast Asia","2015-2019",679,64,9.4
+"YIBH_5",,0,,"Southeast Asia","2015-2019",679,18,2.7
+"YIBH_6",,0,,"Southeast Asia","2015-2019",679,17,2.5
+"YIBH_7",,0,,"Southeast Asia","2015-2019",679,10,1.5
+"YIBH_8",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"YIBH_9",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"YMFD",,0,,"Southeast Asia","2015-2019",679,62,9.1
+"YMFD_1",,0,,"Southeast Asia","2015-2019",679,2,0.3
+"YMFD_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"YOJI",,0,,"Southeast Asia","2015-2019",679,598,88.1
+"YOJI_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"YOKD",,0,,"Southeast Asia","2015-2019",679,72,10.6
+"YOKD_1",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"YOKD_2",,0,,"Southeast Asia","2015-2019",679,5,0.7
+"YUSO",,0,,"Southeast Asia","2015-2019",679,229,33.7
+"YUSO_1",,0,,"Southeast Asia","2015-2019",679,13,1.9
+"YUSO_2",,0,,"Southeast Asia","2015-2019",679,6,0.9
+"YYCF",,0,,"Southeast Asia","2015-2019",679,66,9.7
+"YYCF_2",,0,,"Southeast Asia","2015-2019",679,1,0.1
+"",,0,,"Southeast Asia","2020-2024",124,2,1.6
+"AAC","aminoglycoside",0,,"Southeast Asia","2020-2024",124,66,53.2
+"ACRA",,0,,"Southeast Asia","2020-2024",124,124,100
+"ACRB",,0,,"Southeast Asia","2020-2024",124,124,100
+"ACRD",,0,,"Southeast Asia","2020-2024",124,56,45.2
+"ACRF",,0,,"Southeast Asia","2020-2024",124,3,2.4
+"ACRR",,0,,"Southeast Asia","2020-2024",124,87,70.2
+"ALAS",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"ANT","aminoglycoside",0,,"Southeast Asia","2020-2024",124,60,48.4
+"APH","aminoglycoside",0,,"Southeast Asia","2020-2024",124,58,46.8
+"ARNC",,0,,"Southeast Asia","2020-2024",124,51,41.1
+"ARNT",,0,,"Southeast Asia","2020-2024",124,51,41.1
+"ARR-2",,0,,"Southeast Asia","2020-2024",124,5,4
+"ARR-3",,0,,"Southeast Asia","2020-2024",124,24,19.4
+"BACA",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"BAER",,0,,"Southeast Asia","2020-2024",124,124,100
+"BLE",,0,,"Southeast Asia","2020-2024",124,29,23.4
+"CAT","phenicol",0,,"Southeast Asia","2020-2024",124,19,15.3
+"CMY","cephalosporin",0,"C","Southeast Asia","2020-2024",124,2,1.6
+"CPXA",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"CPXR",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"CRCB",,0,,"Southeast Asia","2020-2024",124,2,1.6
+"CRP",,0,,"Southeast Asia","2020-2024",124,124,100
+"CSRA",,0,,"Southeast Asia","2020-2024",124,51,41.1
+"CTX-M","cephalosporin",0,"A","Southeast Asia","2020-2024",124,66,53.2
+"CYSB",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"DDLA",,0,,"Southeast Asia","2020-2024",124,51,41.1
+"DFR","folate pathway inhibitor",0,,"Southeast Asia","2020-2024",124,76,61.3
+"DHA","cephalosporin",0,"C","Southeast Asia","2020-2024",124,6,4.8
+"DHFR",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"EBR_1",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"EBR_2",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"EMRA",,0,,"Southeast Asia","2020-2024",124,122,98.4
+"EMRB",,0,,"Southeast Asia","2020-2024",124,122,98.4
+"EMRD",,0,,"Southeast Asia","2020-2024",124,87,70.2
+"EMRR",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"EPTB",,0,,"Southeast Asia","2020-2024",124,51,41.1
+"ERE(A)",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"EREA2",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"ERM(42)",,0,,"Southeast Asia","2020-2024",124,2,1.6
+"ERM(B)",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"ERMB",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"FLOR",,0,,"Southeast Asia","2020-2024",124,17,13.7
+"FOLP",,0,,"Southeast Asia","2020-2024",124,90,72.6
+"FOSA","fosfomycin",0,,"Southeast Asia","2020-2024",124,123,99.2
+"FYUA",,0,,"Southeast Asia","2020-2024",124,38,30.6
+"GLPT",,0,,"Southeast Asia","2020-2024",124,88,71
+"GYRA",,0,,"Southeast Asia","2020-2024",124,97,78.2
+"GYRB",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"H-NS",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"KDEA",,0,,"Southeast Asia","2020-2024",124,51,41.1
+"KDPE",,0,,"Southeast Asia","2020-2024",124,87,70.2
+"KPC","carbapenem",1,"A","Southeast Asia","2020-2024",124,6,4.8
+"KPNE",,0,,"Southeast Asia","2020-2024",124,49,39.5
+"KPNF",,0,,"Southeast Asia","2020-2024",124,51,41.1
+"LEUO",,0,,"Southeast Asia","2020-2024",124,124,100
+"LING",,0,,"Southeast Asia","2020-2024",124,3,2.4
+"LNU(F)",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"LPTD",,0,,"Southeast Asia","2020-2024",124,51,41.1
+"MARA",,0,,"Southeast Asia","2020-2024",124,124,100
+"MARR",,0,,"Southeast Asia","2020-2024",124,124,100
+"MCR-1",,0,,"Southeast Asia","2020-2024",124,3,2.4
+"MCR-9",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"MDFA",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"MDTA",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"MDTB",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"MDTC",,0,,"Southeast Asia","2020-2024",124,120,96.8
+"MDTD",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"MDTG",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"MDTH",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"MDTJ",,0,,"Southeast Asia","2020-2024",124,2,1.6
+"MDTK",,0,,"Southeast Asia","2020-2024",124,84,67.7
+"MDTM",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"MDTQ",,0,,"Southeast Asia","2020-2024",124,51,41.1
+"MFD",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"MPHA",,0,,"Southeast Asia","2020-2024",124,32,25.8
+"MPHA_1",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"MPHA_2",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"MPRA",,0,,"Southeast Asia","2020-2024",124,49,39.5
+"MRX",,0,,"Southeast Asia","2020-2024",124,49,39.5
+"MSBA",,0,,"Southeast Asia","2020-2024",124,124,100
+"MSR(E)",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"MSRE",,0,,"Southeast Asia","2020-2024",124,4,3.2
+"MURA",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"NDM","carbapenem",1,"B","Southeast Asia","2020-2024",124,30,24.2
+"NFSA",,0,,"Southeast Asia","2020-2024",124,86,69.4
+"OMPA",,0,,"Southeast Asia","2020-2024",124,50,40.3
+"OMPC",,0,,"Southeast Asia","2020-2024",124,2,1.6
+"OMPK35","porin (multi)",0,,"Southeast Asia","2020-2024",124,89,71.8
+"OMPK36","porin (multi)",0,,"Southeast Asia","2020-2024",124,71,57.3
+"OMPK37",,0,,"Southeast Asia","2020-2024",124,48,38.7
+"OQXA","efflux (multi)",0,,"Southeast Asia","2020-2024",124,119,96
+"OQXB","efflux (multi)",0,,"Southeast Asia","2020-2024",124,96,77.4
+"OXA-48-LIKE","carbapenem",1,"D","Southeast Asia","2020-2024",124,8,6.5
+"OXA-OTHER","penicillin/BLI",0,"D","Southeast Asia","2020-2024",124,29,23.4
+"PARC",,0,,"Southeast Asia","2020-2024",124,97,78.2
+"PARE",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"PATA",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"PHOP",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"PMRE",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"PMRF",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"QAC",,0,,"Southeast Asia","2020-2024",124,3,2.4
+"QACE",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"QACH",,0,,"Southeast Asia","2020-2024",124,3,2.4
+"QEPA",,0,,"Southeast Asia","2020-2024",124,2,1.6
+"QNR","fluoroquinolone",0,,"Southeast Asia","2020-2024",124,60,48.4
+"RAMA",,0,,"Southeast Asia","2020-2024",124,86,69.4
+"RAMR",,0,,"Southeast Asia","2020-2024",124,86,69.4
+"RMT","aminoglycoside",0,,"Southeast Asia","2020-2024",124,12,9.7
+"ROBA",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"RPOB",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"RSED",,0,,"Southeast Asia","2020-2024",124,36,29
+"SAT2",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"SHV","penicillin/BLI",0,"A","Southeast Asia","2020-2024",124,88,71
+"SOXR",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"SOXS",,0,,"Southeast Asia","2020-2024",124,89,71.8
+"SUL","folate pathway inhibitor",0,,"Southeast Asia","2020-2024",124,95,76.6
+"TEM","penicillin/BLI",0,"A","Southeast Asia","2020-2024",124,50,40.3
+"TET","tetracycline",0,,"Southeast Asia","2020-2024",124,61,49.2
+"TUF",,0,,"Southeast Asia","2020-2024",124,51,41.1
+"UHPT",,0,,"Southeast Asia","2020-2024",124,124,100
+"VEB-1",,0,,"Southeast Asia","2020-2024",124,1,0.8
+"VGAC",,0,,"Southeast Asia","2020-2024",124,65,52.4
+"YOJI",,0,,"Southeast Asia","2020-2024",124,89,71.8

@@ -1,0 +1,146 @@
+---
+title: "Pola Gen Resistensi Antibiotik pada *Klebsiella pneumoniae*: Asia Tenggara vs Dunia dan Antar-Tahun"
+subtitle: "BI4118 Pengantar Analisis Big Data -- Project Kecil"
+author: "Anggota 1 (NIM), Anggota 2 (NIM), Anggota 3 (NIM), Anggota 4 (NIM)"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  pdf_document: { toc: true, number_sections: true, latex_engine: xelatex }
+  html_document: { toc: true, number_sections: true, df_print: paged }
+params:
+  refresh_data: false   # TRUE = unduh ulang dari API (lama). FALSE = pakai database yang sudah ada.
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, fig.width = 8, fig.height = 5, out.width = "90%")
+knitr::opts_knit$set(root.dir = normalizePath(".."))     # root proyek
+```
+
+# Latar belakang
+*Klebsiella pneumoniae* termasuk patogen prioritas WHO karena resistensinya terhadap banyak kelas antibiotik (beta-laktam termasuk karbapenem, fluorokuinolon, aminoglikosida, polimiksin). Resistensi dimediasi gen yang sebarannya berbeda antar-wilayah dan berubah antar-waktu (mis. ESBL CTX-M, karbapenemase KPC/NDM/OXA-48-like, gen aminoglikosida AAC/RMT, QNR). Data genom dan fenotipe publik sudah sangat besar, tetapi tersebar di beberapa database dengan format dan identifier berbeda. Proyek ini membangun pipeline akses (REST API) -> penyimpanan (NoSQL + SQL) -> analisis untuk menjawab satu pertanyaan riset.
+
+# Tujuan
+**Pertanyaan riset:** gen resistensi apa yang paling sering muncul pada isolat *K. pneumoniae* (semua isolat, tidak terbatas pada resisten karbapenem), dan apakah polanya berbeda antara Asia Tenggara dan dunia serta antar-tahun?
+Tujuan turunan: (1) mengakses tiga database publik lewat REST API dari R, (2) mengintegrasikannya di SQL, (3) menganalisis dan menginterpretasi hasilnya, (4) membangun model prediksi resistensi dari profil gen.
+
+# Alur metode
+```
+curl+jq (eksplorasi API) -> R httr + jsonlite (paginasi, retry, throttle) -> arsip NDJSON (JSON mentah)
+   -> R (flatten + cleaning) -> SQLite (skema PK/FK, view) -> SQL JOIN/GROUP BY -> tabel rangkuman CSV
+   -> R: Fisher (BH), regresi logistik, klaster Jaccard, random forest -> laporan & Shiny
+```
+
+# Profil database dan elemen REST API
+| Database | Pemilik | Isi yang diambil | Format | Akses | Lisensi/syarat |
+|---|---|---|---|---|---|
+| BV-BRC | BV-BRC (NIAID/NIH, ANL, UVA, dkk.) | metadata genome, fenotipe AMR, gen AMR (sp_gene) | JSON (RQL) | REST `https://www.bv-brc.org/api` | data publik, ikuti kebijakan penggunaan BV-BRC (isi/cek) |
+| NCBI BioSample | NCBI/NLM | metadata sampel (negara, tanggal, host) | XML | E-utilities (httr + xml2) | domain publik NCBI, API key opsional |
+| UniProt | UniProt Consortium | protein enzim AMR | TSV | REST `https://rest.uniprot.org` | CC BY 4.0 |
+| PubMed (opsional) | NCBI/NLM | jumlah publikasi | JSON/XML | E-utilities | -- |
+
+| Sumber | Endpoint | Parameter kunci | Metode | API key | Paginasi | Rate limit |
+|---|---|---|---|---|---|---|
+| BV-BRC | `/genome/`, `/genome_amr/`, `/sp_gene/` | RQL `and(eq(..))&select(..)&sort(%2B..)&limit(n,offset)` | GET | tidak perlu | `limit(n,offset)` s.d. `numFound` | tidak dipublikasikan, kami throttle 3/detik + retry |
+| BioSample | `esearch.fcgi`, `efetch.fcgi` | `db=biosample`, `term=..[Accession]`, `rettype=xml` | GET | opsional (3 -> 10 req/detik) | batch 40 accession | 3/detik tanpa key |
+| UniProt | `/uniprotkb/search` | `query`, `fields`, `format=tsv`, `size` | GET | tidak perlu | cursor lewat header `Link: rel="next"` | throttle 3/detik |
+
+# Karakteristik data (5V)
+```{r volume}
+vp <- "output/volume_profile.csv"
+if (file.exists(vp)) knitr::kable(readr::read_csv(vp, show_col_types = FALSE), caption = "Populasi database vs subset yang diunduh") else cat("Jalankan pipeline fetch untuk mengisi tabel ini.")
+```
+* **Volume:** isi dari tabel di atas (populasi vs subset). Strategi sampling: semua isolat Asia Tenggara + sampel acak dunia, diunduh per batch `batch_size` genome_id.
+* **Velocity:** BV-BRC dan UniProt diperbarui berkala sehingga hasil bergantung pada tanggal akses (dicatat di `etl_log`).
+* **Variety:** JSON (BV-BRC), XML (BioSample), TSV (UniProt), teks bebas (negara/host), tabel fenotipe.
+* **Veracity:** fenotipe laboratorium vs prediksi komputasi, metadata tidak lengkap/tidak seragam.
+* **Value:** pemetaan gen resistensi dominan per wilayah dan waktu untuk surveilans dan pilihan terapi.
+
+# Arsitektur database
+```{r schema}
+library(DBI); library(RSQLite)
+con <- dbConnect(SQLite(), Sys.getenv("AMR_DB", "db/amr_kp.sqlite"), flags = SQLITE_RO)
+knitr::kable(dbGetQuery(con, "SELECT name AS tabel, type FROM sqlite_master WHERE type IN ('table','view') ORDER BY type, name"))
+```
+Kunci penghubung: `genome.genome_id` (BV-BRC) <-> `amr_gene_hit.genome_id`; `genome.biosample_accession` <-> `biosample`; `amr_gene_hit.gene_family` <-> `uniprot_protein.gene_family` <-> `pubmed_trend.gene_family`. Skema lengkap: `sql/01_schema.sql`.
+
+# Akses data dan integrasi (kode)
+Tahap unduh dijalankan terpisah karena lama (`refresh_data: true` untuk menjalankannya dari laporan).
+```{r fetch, eval=params$refresh_data, code=xfun::read_utf8("R/01_bvbrc.R")}
+```
+```{r fetch2, eval=params$refresh_data, code=xfun::read_utf8("R/02_biosample.R")}
+```
+```{r fetch3, eval=params$refresh_data, code=xfun::read_utf8("R/03_uniprot_pubmed.R")}
+```
+```{r load, eval=params$refresh_data, code=xfun::read_utf8("R/04_bersihkan_sqlite.R")}
+```
+
+## Query SQL utama
+```{r sql-demo}
+cat(paste(readLines("sql/04_summary_tables.sql"), collapse = "\n"))
+```
+```{r sql-out}
+knitr::kable(dbGetQuery(con, "SELECT * FROM summary_gene_overall LIMIT 15"), caption = "Tabel rangkuman akhir (cuplikan)")
+```
+
+# Hasil dan interpretasi
+```{r analysis, code=xfun::read_utf8("R/06_analisis.R")}
+```
+**Interpretasi biologis (lengkapi dari output):**
+
+1. Gen tersering dan artinya terhadap mekanisme resistensi: intrinsik (SHV, OqxAB, FosA) vs didapat (CTX-M, KPC, NDM, AAC, QNR).
+2. Perbedaan Asia Tenggara vs dunia (OR dan p terkoreksi dari `fisher_sea_vs_world.csv`), kemungkinan penyebab (klon dominan, kebijakan antibiotik, bias pengambilan sampel).
+3. Tren temporal (`tren_regresi_logistik.csv`, OR per tahun dan uji beda laju di Asia Tenggara).
+4. Klaster profil gen dan klon (ST) dominan.
+
+## Machine learning
+```{r ml, code=xfun::read_utf8("R/07_machine_learning.R")}
+```
+```{r ml-out}
+knitr::kable(readr::read_csv("output/ml_metrik.csv", show_col_types = FALSE))
+```
+Skenario B (tanpa gen kelas obat target) menguji apakah penanda lain (porin, efluks, gen yang ikut terbawa) masih memprediksi resistensi.
+
+# Kontrol kualitas data (SQL)
+Jalankan `python3 tools/run_sql.py`; hasilnya di tampilan `qc_pemeriksaan` dan `output/summary_*.csv`.
+
+# Tantangan integrasi data
+* **File/volume besar:** diatasi dengan paginasi, batch `in()` per 150 genome_id, dan sampling terukur.
+* **Banyak sampel / metadata tidak seragam:** negara ditulis berbeda-beda ("USA", "United States", "USA: Michigan"), tahun dalam format bebas. Dinormalisasi di R, dengan jejak asal nilai (`meta_country_source`).
+* **Identifier berbeda antar database:** genome_id, biosample accession, nama alel gen vs accession UniProt. Dijembatani oleh `gene_family`.
+* **Relasi one-to-many:** satu famili gen punya banyak entri UniProt; agregasi memakai `COUNT(DISTINCT ...)`.
+* **Tipe data:** massa UniProt bertanda koma, dibersihkan sebelum masuk SQL.
+* **Bukti fenotipe campur:** laboratorium vs prediksi; status resistensi (per kelas obat dan MDR) hanya dari bukti laboratorium.
+
+# Keterbatasan dan pengembangan
+* Sampel publik bias ke negara/rumah sakit yang rajin mendepositkan data. Asia Tenggara kemungkinan kecil dan tidak merata antar-negara.
+* Anotasi gen berasal dari satu sumber (CARD) sehingga bergantung pada ambang kemiripan.
+* Isolat tanpa tahun/negara tidak ikut analisis tren/wilayah.
+* Pengembangan: tambah anotasi NDARO/AMRFinderPlus, pakai kontrol klon (ST), analisis SNP porin (OmpK35/36), tambah data Indonesia dari studi lokal.
+
+# Kesimpulan
+(Tulis 3-5 kalimat berdasarkan hasil nyata: gen dominan, beda SEA vs dunia, tren, kinerja model.)
+
+# Cara menjalankan ulang
+```
+make install      # sekali
+make purl         # (opsional) buat R/*.R dari rmd/*.Rmd
+make fetch        # unduh 3 sumber lewat REST API
+make db           # bersihkan + muat SQLite, ekspor rangkuman
+make analysis ml  # statistik, grafik, model
+make report       # PDF ini
+```
+# Kontribusi anggota
+| Anggota | Kontribusi |
+|---|---|
+| (nama) | akses API BV-BRC + sampling |
+| (nama) | BioSample/UniProt + cleaning |
+| (nama) | skema SQL, query, kontrol kualitas |
+| (nama) | analisis, ML, laporan, presentasi |
+
+# Daftar pustaka
+Cek ulang detail sitasi sebelum dikumpulkan.
+
+* Olson RD, et al. (2023). Introducing the Bacterial and Viral Bioinformatics Resource Center (BV-BRC). *Nucleic Acids Research* 51(D1):D678-D689.
+* The UniProt Consortium (2023). UniProt: the Universal Protein Knowledgebase in 2023. *Nucleic Acids Research* 51(D1):D523-D531.
+* Alcock BP, et al. (2023). CARD 2023. *Nucleic Acids Research* 51(D1):D690-D699.
+* Wyres KL, Lam MMC, Holt KE (2020). Population genomics of *Klebsiella pneumoniae*. *Nature Reviews Microbiology* 18:344-359.
+* World Health Organization (2024). WHO Bacterial Priority Pathogens List 2024.

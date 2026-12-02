@@ -1,0 +1,46 @@
+antibiotic,drug_class
+imipenem,carbapenem
+meropenem,carbapenem
+ertapenem,carbapenem
+doripenem,carbapenem
+cefazolin,cephalosporin
+cefuroxime,cephalosporin
+cefoxitin,cephalosporin
+ceftriaxone,cephalosporin
+cefotaxime,cephalosporin
+ceftazidime,cephalosporin
+cefepime,cephalosporin
+ceftazidime/avibactam,cephalosporin
+ceftolozane/tazobactam,cephalosporin
+cefotetan,cephalosporin
+ampicillin,penicillin/BLI
+amoxicillin,penicillin/BLI
+amoxicillin/clavulanic acid,penicillin/BLI
+ampicillin/sulbactam,penicillin/BLI
+piperacillin,penicillin/BLI
+piperacillin/tazobactam,penicillin/BLI
+ticarcillin/clavulanic acid,penicillin/BLI
+aztreonam,monobactam
+ciprofloxacin,fluoroquinolone
+levofloxacin,fluoroquinolone
+norfloxacin,fluoroquinolone
+ofloxacin,fluoroquinolone
+moxifloxacin,fluoroquinolone
+gentamicin,aminoglycoside
+amikacin,aminoglycoside
+tobramycin,aminoglycoside
+kanamycin,aminoglycoside
+streptomycin,aminoglycoside
+netilmicin,aminoglycoside
+colistin,polymyxin
+polymyxin b,polymyxin
+tetracycline,tetracycline
+tigecycline,tetracycline
+doxycycline,tetracycline
+minocycline,tetracycline
+trimethoprim/sulfamethoxazole,folate pathway inhibitor
+trimethoprim,folate pathway inhibitor
+sulfamethoxazole,folate pathway inhibitor
+fosfomycin,fosfomycin
+nitrofurantoin,nitrofuran
+chloramphenicol,phenicol

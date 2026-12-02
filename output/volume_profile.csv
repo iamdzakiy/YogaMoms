@@ -1,0 +1,6 @@
+"source","what","population_n","fetched_n","note"
+"BV-BRC","genome K. pneumoniae (semua)",43642,5643,"populasi vs subset terunduh"
+"BV-BRC","genome dengan panel AMR lab",9219,5643,""
+"BV-BRC","genome_amr (baris uji resistensi)",341305,341305,""
+"BV-BRC","sp_gene AMR (CARD)",563619,563619,""
+"NCBI BioSample","record BioSample",5549,5475,"populasi = accession unik dari BV-BRC"

@@ -1,0 +1,4 @@
+data/raw/
+db/*.sqlite
+.Rhistory
+.Renviron

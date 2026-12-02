@@ -1,0 +1,28 @@
+gene_family,ambler_class,carbapenemase,drug_class,pubmed_term,uniprot_query
+KPC,A,1,carbapenem,KPC,gene:blaKPC*
+NDM,B,1,carbapenem,NDM,gene:blaNDM*
+VIM,B,1,carbapenem,VIM,gene:blaVIM*
+IMP,B,1,carbapenem,IMP,gene:blaIMP*
+OXA-48-LIKE,D,1,carbapenem,"""OXA-48""","(gene:""blaOXA-48"" OR gene:""blaOXA-181"" OR gene:""blaOXA-232"")"
+GES,A,1,carbapenem,GES,gene:blaGES*
+OXA-OTHER,D,0,penicillin/BLI,OXA,gene:blaOXA-1 OR gene:blaOXA-10
+CTX-M,A,0,cephalosporin,"""CTX-M""","protein_name:""CTX-M"""
+SHV,A,0,penicillin/BLI,SHV,gene:blaSHV*
+TEM,A,0,penicillin/BLI,TEM,gene:blaTEM*
+CMY,C,0,cephalosporin,CMY,gene:blaCMY*
+DHA,C,0,cephalosporin,DHA,gene:blaDHA*
+OMPK35,,0,porin (multi),OmpK35,gene:ompK35 AND organism_id:573
+OMPK36,,0,porin (multi),OmpK36,gene:ompK36 AND organism_id:573
+MGRB,,0,polymyxin,mgrB,gene:mgrB AND organism_id:573
+OQXA,,0,efflux (multi),OqxA,gene:oqxA
+OQXB,,0,efflux (multi),OqxB,gene:oqxB
+FOSA,,0,fosfomycin,fosA,gene:fosA*
+AAC,,0,aminoglycoside,aac,gene:aac* AND organism_id:573
+ANT,,0,aminoglycoside,aadA,(gene:aadA* OR gene:ant*) AND organism_id:573
+APH,,0,aminoglycoside,aph,gene:aph* AND organism_id:573
+RMT,,0,aminoglycoside,rmtB,(gene:rmt* OR gene:armA) AND organism_id:573
+QNR,,0,fluoroquinolone,qnr,gene:qnr* AND organism_id:573
+SUL,,0,folate pathway inhibitor,sul,gene:sul* AND organism_id:573
+DFR,,0,folate pathway inhibitor,dfrA,gene:dfr* AND organism_id:573
+TET,,0,tetracycline,tet,gene:tet* AND organism_id:573
+CAT,,0,phenicol,catA,gene:cat* AND organism_id:573
