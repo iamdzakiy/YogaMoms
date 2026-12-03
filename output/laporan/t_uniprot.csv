@@ -1,0 +1,28 @@
+gene_family,entri,swiss,kp,lmed,lmin,lmaks,drug_class,ambler_class
+FOSA,262,2,3,141.0,116,444,fosfomycin,
+TEM,223,0,31,286.0,44,381,penicillin/BLI,A
+SHV,209,1,148,286.0,11,299,penicillin/BLI,A
+CMY,174,4,12,381.0,111,409,cephalosporin,C
+IMP,126,1,9,246.0,63,248,carbapenem,B
+VIM,108,3,17,266.0,13,311,carbapenem,B
+KPC,102,0,69,293.0,98,308,carbapenem,A
+OQXB,101,0,6,1050.0,1049,1080,efflux (multi),
+NDM,85,1,17,270.0,70,364,carbapenem,B
+GES,55,3,6,287.0,100,290,carbapenem,A
+OXA-OTHER,48,1,6,267.0,70,331,penicillin/BLI,D
+OMPK36,45,1,45,367.0,124,374,porin (multi),
+AAC,31,1,31,184.0,35,286,aminoglycoside,
+ANT,31,1,31,262.0,8,488,aminoglycoside,
+OXA-48-LIKE,28,1,14,245.0,220,295,carbapenem,D
+DHA,27,0,6,379.0,28,379,cephalosporin,C
+QNR,25,0,25,215.0,115,226,fluoroquinolone,
+DFR,20,0,20,157.0,75,189,folate pathway inhibitor,
+OMPK35,19,0,19,351.0,25,366,porin (multi),
+CTX-M,18,10,0,291.0,19,291,cephalosporin,A
+OQXA,16,0,5,391.0,274,398,efflux (multi),
+SUL,16,0,16,255.0,54,323,folate pathway inhibitor,
+TET,13,0,13,375.0,208,639,tetracycline,
+MGRB,12,0,12,38.0,8,62,polymyxin,
+CAT,10,0,10,210.0,210,219,phenicol,
+APH,8,0,8,265.5,185,271,aminoglycoside,
+RMT,8,0,8,258.0,247,281,aminoglycoside,

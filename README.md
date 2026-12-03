@@ -105,7 +105,7 @@ Semua parameter akuisisi ada di satu daftar supaya ukuran sampel dan sumber anot
 | `amr_source` | "CARD" | sumber anotasi gen di BV-BRC |
 | `req_per_detik` | 3 | batas laju; gagal diulang sampai 5 kali (jeda awal 2 detik, maksimum 60 detik), kecuali HTTP 400, 401, 403, 404 |
 
-Hasil akuisisi pada 1 Desember 2026 (20.14–20.34 WIB): 361 permintaan, seluruhnya HTTP 200 (BV-BRC 222, NCBI 139), 915.668 baris mentah dari BV-BRC dan 5.597 catatan BioSample. UniProt dan PubMed disiapkan (`R/03`) tetapi tidak dijalankan, sehingga tabel `uniprot_protein` dan `pubmed_trend` kosong.
+Hasil akuisisi pada 1 Desember 2026 (20.14–20.34 WIB): 361 permintaan, seluruhnya HTTP 200 (BV-BRC 222, NCBI 139), 915.668 baris mentah dari BV-BRC dan 5.597 catatan BioSample. UniProt dan PubMed dijalankan terpisah pada 3 Desember 2026 (`R/03`): 27 permintaan UniProt (seluruhnya HTTP 200) menghasilkan 1.820 entri protein dari 27 famili gen (30 Swiss-Prot, 587 dari *K. pneumoniae*), dan 204 kueri PubMed (12 famili × 17 tahun, 2010–2026) menghitung 16.781 artikel. Kedua hasil itu dimuat ke `uniprot_protein` dan `pubmed_trend`; permintaan UniProt dan kueri PubMed tidak tercatat di `etl_log`, yang tetap berisi 361 permintaan BV-BRC dan NCBI.
 
 ## Tahap dan berkas
 
@@ -114,7 +114,7 @@ Hasil akuisisi pada 1 Desember 2026 (20.14–20.34 WIB): 361 permintaan, seluruh
 | 0. Setup | `rmd/00_setup.Rmd` → `R/00_setup.R` | `CFG`, `api_get()` (retry, jeda, log), `famili_gen()` (alel → famili), `simpan_mentah()` |
 | 1. BV-BRC | `01_bvbrc` | `raw_genome`, `raw_genome_amr`, `raw_sp_gene`; NDJSON di `data/raw/` |
 | 2. BioSample | `02_biosample` | `raw_biosample` (XML → tabel) |
-| 3. UniProt, PubMed | `03_uniprot_pubmed` | tidak dijalankan pada tarikan ini |
+| 3. UniProt, PubMed | `03_uniprot_pubmed` | `data/csv/clean_uniprot_protein.csv` (1.820 entri), `clean_pubmed_trend.csv` (204 baris) |
 | 4. Bersihkan dan muat | `04_bersihkan_sqlite` | `data/csv/clean_*.csv` dan `db/amr_kp.sqlite` |
 | 5. Data latih | `05_data_latih` | `output/ml/` (lihat tahap ML di bawah) |
 | 6. Analisis | `06_analisis` | `output/fisher_sea_vs_world.csv`, `tren_regresi_logistik.csv`, `veracity_lab_vs_komputasi.csv`, grafik |
@@ -137,8 +137,8 @@ SQLite dengan `PRAGMA foreign_keys=ON`: 10 tabel dasar, 6 tabel ringkasan, dan 7
 | `genome` | genome_id | country, biosample_accession | 5.643 |
 | `genome_amr` | amr_row_id | genome_id | 340.971 |
 | `amr_gene_hit` | hit_id | genome_id, gene_family | 205.894 |
-| `uniprot_protein` | uniprot_id | gene_family | 0 |
-| `pubmed_trend` | gene_family, year | gene_family | 0 |
+| `uniprot_protein` | uniprot_id | gene_family | 1.820 |
+| `pubmed_trend` | gene_family, year | gene_family | 204 |
 | `etl_log` | | | 361 |
 
 **View:** `v_isolate` (satu baris per isolat: area, periode, jumlah famili gen, status MDR), `v_gene_presence`, `v_class_status` (R/I/S per isolat dan kelas obat), `v_resistance_profile`, `v_carbapenem_status`, `v_annot_depth`, dan `qc_pemeriksaan`.
@@ -183,7 +183,7 @@ Data latih dan uji untuk model di luar skrip laporan dibuat dengan `python3 tool
 
 `python3 tests/mock_db.py` membuat `db/amr_kp_mock.sqlite` dari 3.000 isolat sintetis, dan `python3 tests/test_sql.py` menjalankan tiap query di `sql/03_queries_db4s.sql` terhadapnya (`make test`). Data sintetis hanya untuk menguji kode; semua angka di dalamnya rekaan dan tidak dipakai di laporan. Bila ingin menjalankan analisis R pada data sintetis: `AMR_DB=db/amr_kp_mock.sqlite`.
 
-Status verifikasi: seluruh `sql/*.sql` dijalankan pada basis data asli dan data sintetis; analisis Python di `tools/` menghasilkan semua angka laporan; skrip R akuisisi (`R/01`, `R/02`) dijalankan pada data nyata. `R/07_machine_learning.R` belum diverifikasi pada data nyata, dan `R/03` (UniProt, PubMed) belum dijalankan.
+Status verifikasi: seluruh `sql/*.sql` dijalankan pada basis data asli dan data sintetis; analisis Python di `tools/` menghasilkan semua angka laporan; skrip R akuisisi (`R/01`, `R/02`, `R/03`) dijalankan pada data nyata. `R/07_machine_learning.R` belum diverifikasi pada data nyata.
 
 ## Keterbatasan
 
@@ -193,7 +193,7 @@ Status verifikasi: seluruh `sql/*.sql` dijalankan pada basis data asli dan data 
 4. Isolat Asia Tenggara berfenotipe laboratorium sedikit (48–120 per kelas); selang kepercayaannya lebar dan beberapa perbandingan (misalnya polimiksin, n = 11) tidak dapat ditafsirkan.
 5. Kehadiran gen tidak sama dengan ekspresi. Mutasi kromosom (gyrA, parC, mgrB) dan lokasi plasmid tidak tertangkap oleh hitungan famili.
 6. Random forest hanya memakai kehadiran gen, importansi permutasi tidak menunjukkan sebab-akibat, dan kinerja geografis tidak stabil.
-7. UniProt dan PubMed tidak dijalankan pada tarikan ini.
+7. UniProt dan PubMed hanya pelengkap. Jumlah entri UniProt dan jumlah artikel PubMed mencerminkan minat riset, bukan prevalensi (korelasi Spearman antara jumlah artikel dan prevalensi: rho 0,22, p = 0,48), dan hitungan PubMed berbasis istilah pencarian sehingga memuat artikel yang tidak relevan.
 
 ## Masalah yang sering muncul
 

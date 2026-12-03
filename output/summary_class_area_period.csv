@@ -1,62 +1,62 @@
-"drug_class","area","period","n_tested","n_resistant","pct_resistant"
-"aminoglycoside","Rest of world","2010-2014",2483,1704,68.6
-"aminoglycoside","Rest of world","2015-2019",1059,573,54.1
-"aminoglycoside","Rest of world","2020-2024",100,58,58
-"aminoglycoside","Southeast Asia","2010-2014",8,6,75
-"aminoglycoside","Southeast Asia","2015-2019",79,58,73.4
-"aminoglycoside","Southeast Asia","2020-2024",1,0,0
-"carbapenem","Rest of world","2010-2014",2387,1122,47
-"carbapenem","Rest of world","2015-2019",977,448,45.9
-"carbapenem","Rest of world","2020-2024",103,54,52.4
-"carbapenem","Southeast Asia","2010-2014",8,0,0
-"carbapenem","Southeast Asia","2015-2019",113,46,40.7
-"carbapenem","Southeast Asia","2020-2024",1,0,0
-"cephalosporin","Rest of world","2010-2014",2393,2314,96.7
-"cephalosporin","Rest of world","2015-2019",975,704,72.2
-"cephalosporin","Rest of world","2020-2024",86,70,81.4
-"cephalosporin","Southeast Asia","2010-2014",13,13,100
-"cephalosporin","Southeast Asia","2015-2019",99,93,93.9
-"cephalosporin","Southeast Asia","2020-2024",1,1,100
-"fluoroquinolone","Rest of world","2010-2014",2482,2121,85.5
-"fluoroquinolone","Rest of world","2015-2019",1057,696,65.8
-"fluoroquinolone","Rest of world","2020-2024",86,64,74.4
-"fluoroquinolone","Southeast Asia","2010-2014",8,5,62.5
-"fluoroquinolone","Southeast Asia","2015-2019",79,41,51.9
-"fluoroquinolone","Southeast Asia","2020-2024",1,0,0
-"folate pathway inhibitor","Rest of world","2010-2014",2457,1968,80.1
-"folate pathway inhibitor","Rest of world","2015-2019",1049,701,66.8
-"folate pathway inhibitor","Rest of world","2020-2024",52,43,82.7
-"folate pathway inhibitor","Southeast Asia","2010-2014",8,5,62.5
-"folate pathway inhibitor","Southeast Asia","2015-2019",79,63,79.7
-"folate pathway inhibitor","Southeast Asia","2020-2024",1,0,0
-"fosfomycin","Rest of world","2010-2014",25,24,96
-"fosfomycin","Rest of world","2015-2019",47,14,29.8
-"monobactam","Rest of world","2010-2014",2114,1885,89.2
-"monobactam","Rest of world","2015-2019",667,505,75.7
-"monobactam","Rest of world","2020-2024",17,17,100
-"monobactam","Southeast Asia","2010-2014",8,7,87.5
-"monobactam","Southeast Asia","2015-2019",79,70,88.6
-"monobactam","Southeast Asia","2020-2024",1,0,0
-"nitrofuran","Rest of world","2010-2014",747,631,84.5
-"nitrofuran","Rest of world","2015-2019",149,110,73.8
-"nitrofuran","Rest of world","2020-2024",4,4,100
-"nitrofuran","Southeast Asia","2015-2019",12,8,66.7
-"penicillin/BLI","Rest of world","2010-2014",2031,2015,99.2
-"penicillin/BLI","Rest of world","2015-2019",527,505,95.8
-"penicillin/BLI","Rest of world","2020-2024",65,64,98.5
-"penicillin/BLI","Southeast Asia","2010-2014",8,8,100
-"penicillin/BLI","Southeast Asia","2015-2019",79,79,100
-"penicillin/BLI","Southeast Asia","2020-2024",1,0,0
-"phenicol","Rest of world","2010-2014",69,53,76.8
-"phenicol","Rest of world","2015-2019",27,26,96.3
-"phenicol","Rest of world","2020-2024",54,32,59.3
-"polymyxin","Rest of world","2010-2014",1150,203,17.7
-"polymyxin","Rest of world","2015-2019",269,22,8.2
-"polymyxin","Rest of world","2020-2024",27,11,40.7
-"polymyxin","Southeast Asia","2015-2019",12,11,91.7
-"tetracycline","Rest of world","2010-2014",1983,759,38.3
-"tetracycline","Rest of world","2015-2019",526,214,40.7
-"tetracycline","Rest of world","2020-2024",62,47,75.8
-"tetracycline","Southeast Asia","2010-2014",8,1,12.5
-"tetracycline","Southeast Asia","2015-2019",79,24,30.4
-"tetracycline","Southeast Asia","2020-2024",1,0,0
+drug_class,area,period,n_tested,n_resistant,pct_resistant
+aminoglycoside,Rest of world,2010-2014,2483,1704,68.6
+aminoglycoside,Rest of world,2015-2019,1059,573,54.1
+aminoglycoside,Rest of world,2020-2024,100,58,58.0
+aminoglycoside,Southeast Asia,2010-2014,8,6,75.0
+aminoglycoside,Southeast Asia,2015-2019,79,58,73.4
+aminoglycoside,Southeast Asia,2020-2024,1,0,0.0
+carbapenem,Rest of world,2010-2014,2387,1122,47.0
+carbapenem,Rest of world,2015-2019,977,448,45.9
+carbapenem,Rest of world,2020-2024,103,54,52.4
+carbapenem,Southeast Asia,2010-2014,8,0,0.0
+carbapenem,Southeast Asia,2015-2019,113,46,40.7
+carbapenem,Southeast Asia,2020-2024,1,0,0.0
+cephalosporin,Rest of world,2010-2014,2393,2314,96.7
+cephalosporin,Rest of world,2015-2019,975,704,72.2
+cephalosporin,Rest of world,2020-2024,86,70,81.4
+cephalosporin,Southeast Asia,2010-2014,13,13,100.0
+cephalosporin,Southeast Asia,2015-2019,99,93,93.9
+cephalosporin,Southeast Asia,2020-2024,1,1,100.0
+fluoroquinolone,Rest of world,2010-2014,2482,2121,85.5
+fluoroquinolone,Rest of world,2015-2019,1057,696,65.8
+fluoroquinolone,Rest of world,2020-2024,86,64,74.4
+fluoroquinolone,Southeast Asia,2010-2014,8,5,62.5
+fluoroquinolone,Southeast Asia,2015-2019,79,41,51.9
+fluoroquinolone,Southeast Asia,2020-2024,1,0,0.0
+folate pathway inhibitor,Rest of world,2010-2014,2457,1968,80.1
+folate pathway inhibitor,Rest of world,2015-2019,1049,701,66.8
+folate pathway inhibitor,Rest of world,2020-2024,52,43,82.7
+folate pathway inhibitor,Southeast Asia,2010-2014,8,5,62.5
+folate pathway inhibitor,Southeast Asia,2015-2019,79,63,79.7
+folate pathway inhibitor,Southeast Asia,2020-2024,1,0,0.0
+fosfomycin,Rest of world,2010-2014,25,24,96.0
+fosfomycin,Rest of world,2015-2019,47,14,29.8
+monobactam,Rest of world,2010-2014,2114,1885,89.2
+monobactam,Rest of world,2015-2019,667,505,75.7
+monobactam,Rest of world,2020-2024,17,17,100.0
+monobactam,Southeast Asia,2010-2014,8,7,87.5
+monobactam,Southeast Asia,2015-2019,79,70,88.6
+monobactam,Southeast Asia,2020-2024,1,0,0.0
+nitrofuran,Rest of world,2010-2014,747,631,84.5
+nitrofuran,Rest of world,2015-2019,149,110,73.8
+nitrofuran,Rest of world,2020-2024,4,4,100.0
+nitrofuran,Southeast Asia,2015-2019,12,8,66.7
+penicillin/BLI,Rest of world,2010-2014,2031,2015,99.2
+penicillin/BLI,Rest of world,2015-2019,527,505,95.8
+penicillin/BLI,Rest of world,2020-2024,65,64,98.5
+penicillin/BLI,Southeast Asia,2010-2014,8,8,100.0
+penicillin/BLI,Southeast Asia,2015-2019,79,79,100.0
+penicillin/BLI,Southeast Asia,2020-2024,1,0,0.0
+phenicol,Rest of world,2010-2014,69,53,76.8
+phenicol,Rest of world,2015-2019,27,26,96.3
+phenicol,Rest of world,2020-2024,54,32,59.3
+polymyxin,Rest of world,2010-2014,1150,203,17.7
+polymyxin,Rest of world,2015-2019,269,22,8.2
+polymyxin,Rest of world,2020-2024,27,11,40.7
+polymyxin,Southeast Asia,2015-2019,12,11,91.7
+tetracycline,Rest of world,2010-2014,1983,759,38.3
+tetracycline,Rest of world,2015-2019,526,214,40.7
+tetracycline,Rest of world,2020-2024,62,47,75.8
+tetracycline,Southeast Asia,2010-2014,8,1,12.5
+tetracycline,Southeast Asia,2015-2019,79,24,30.4
+tetracycline,Southeast Asia,2020-2024,1,0,0.0

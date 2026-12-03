@@ -114,7 +114,7 @@ Jalankan `python3 tools/run_sql.py`; hasilnya di tampilan `qc_pemeriksaan` dan `
 * Sampel publik bias ke negara dan rumah sakit yang rajin mendepositkan data: sekitar 75% isolat Asia Tenggara berasal dari Thailand dan hanya 15 genom dari Indonesia.
 * Anotasi gen berasal dari satu sumber (CARD) sehingga bergantung pada ambang kemiripan.
 * Hanya 37,6% genom dunia (dan 98,1% genom Asia Tenggara) beranotasi gen; isolat tanpa tahun atau negara tidak ikut analisis tren dan wilayah. Isolat Asia Tenggara berfenotipe laboratorium hanya 48--120 per kelas obat.
-* UniProt dan PubMed disiapkan (`R/03`) tetapi tidak dijalankan pada tarikan ini.
+* UniProt dan PubMed dijalankan terpisah pada 3 Desember 2026 (`R/03`): 1.820 entri protein dari 27 famili gen dan 16.781 artikel dari 204 kueri, dimuat ke `uniprot_protein` dan `pubmed_trend`.
 * Pengembangan: anotasi NDARO atau AMRFinderPlus, kontrol klon (ST) yang lebih ketat, analisis SNP porin (OmpK35/36), dan penambahan data Indonesia dari studi lokal.
 
 # Kesimpulan
